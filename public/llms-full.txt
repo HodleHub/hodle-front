@@ -143,6 +143,7 @@ Send `Accept: text/markdown` to any URL below and the response comes back as `te
 - https://hodle.com.br/articles — article index
 - https://hodle.com.br/articles/psav-regulacao-banco-central
 - https://hodle.com.br/articles/auto-custodia-nao-e-detalhe-de-implementacao
+- https://hodle.com.br/articles/verificacao-de-identidade — why sending Pix and withdrawals require a one-time identity verification under Banco Central rules for virtual-asset service providers
 - https://hodle.com.br/pagar-pix-com-usdt
 - https://hodle.com.br/lightning-para-pix
 - https://hodle.com.br/comprar-bitcoin-com-pix

@@ -60,6 +60,7 @@ export const articleMarkdownSlugs: string[] = [
   'conciliacao-pix-api',
   'criar-link-pagamento-pix-api',
   'comparar-api-pix-baas',
+  'verificacao-de-identidade',
 ]
 
 export const markdownPaths: string[] = [
