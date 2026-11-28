@@ -27,7 +27,7 @@ it.each([
   expect(html).toContain(`"datePublished":"${publishedAt}"`)
   expect(html).toContain(`"dateModified":"${updatedAt}"`)
   expect(sitemap().find((entry): boolean => entry.url === url)?.lastModified).toEqual(new Date(updatedAt))
-  expect(sitemap().find((entry): boolean => entry.url === 'https://hodle.com.br/articles')?.lastModified).toEqual(new Date('2026-10-03'))
+  expect(sitemap().find((entry): boolean => entry.url === 'https://hodle.com.br/articles')?.lastModified).toEqual(new Date('2026-11-27'))
 })
 
 it('uses the original date for articles without a revision', (): void => {
