@@ -92,7 +92,7 @@ const offerCatalogJsonLd = {
         '@type': 'PriceSpecification',
         priceCurrency: 'BRL',
         description:
-          'R$ 0,75 por transação em tickets de até R$ 5.000, valor fixo que não varia com o volume. Em tickets acima de R$ 5.000, 0,10% do valor da transação no lugar dos R$ 0,75, limitado a R$ 50 por transação.',
+          'BRLA: R$ 1,00 fixo por transação, em qualquer valor e qualquer volume. BRS: sem taxa, 1:1 com o valor do Pix.',
       },
     },
     {
@@ -243,9 +243,9 @@ export default function PrecosPage() {
 
           <p>
             Exemplos ilustrativos para operações abrangidas pela tabela comercial,
-            não cotações: na faixa de 2%, uma
-            operação de R$ 1.000 tem R$ 20 de taxa de serviço. Em uma operação de
-            R$ 20, o percentual seria R$ 0,40, mas o mínimo da tabela leva a taxa
+            não cotações: na faixa de 1%, uma
+            operação de R$ 1.000 tem R$ 10 de taxa de serviço. Em uma operação de
+            R$ 20, o percentual seria R$ 0,20, mas o mínimo da tabela leva a taxa
             a R$ 0,75. O mínimo substitui o resultado menor; não é somado a ele.
             Esses exemplos não afirmam que qualquer fluxo aceite os tickets usados.
           </p>
@@ -382,28 +382,24 @@ export default function PrecosPage() {
 
           <p>
             Receber um Pix e liquidá-lo em Real tokenizado on-chain não envolve
-            conversão cambial, e por isso não é cobrado em percentual:{' '}
-            <strong>R$ 0,75 por transação</strong> em tickets de até R$ 5.000. É
-            um valor fixo, que não varia com o volume. O Real tokenizado é
-            entregue como BRLA na rede Polygon ou como BRS na rede Solana.
+            conversão cambial, e por isso não é cobrado em percentual:
           </p>
 
+          <ul className="list-disc pl-6 space-y-1">
+            <li>
+              <strong>BRLA: R$ 1,00 fixo por transação</strong>, em qualquer
+              valor e qualquer volume.
+            </li>
+            <li>
+              <strong>BRS: sem taxa, 1:1</strong>. Um Pix de R$ 100 vira
+              100 BRS.
+            </li>
+          </ul>
+
           <p>
-            Este rail tem preço próprio: a tabela de volume de 2% a 0,5% não se
+            Este rail tem preço próprio: a tabela de volume de 1% a 0,5% não se
             aplica a ele. BRLA e BRS não entram na tabela de ativos acima porque
             não passam por conversão cambial.
-          </p>
-
-          <p>
-            Em tickets acima de R$ 5.000, a tarifa passa a ser 0,10% do valor da
-            transação <strong>no lugar</strong> dos R$ 0,75 — os dois não se
-            somam — e a tarifa total de uma transação nunca passa de{' '}
-            <strong>R$ 50,00</strong>.
-          </p>
-
-          <p>
-            Esse rail é contratado, não self-serve: ele pressupõe integração via
-            API e passa pela análise comercial antes de ser habilitado.
           </p>
 
           <h2 className={`${heading} text-xl font-medium text-foreground mb-4`}>
@@ -509,8 +505,8 @@ export default function PrecosPage() {
             API, Lightning ou wallet. Use a documentação específica e a cotação
             da operação para conferir taxa e total. A gratuidade de transferência
             entre carteiras Hodle na mesma rede não se estende a transferências
-            entre redes. O preço de Pix para Real on-chain também depende da faixa
-            de ticket descrita nesta página.
+            entre redes. O preço de Pix para Real on-chain é o descrito nesta
+            página: R$ 1,00 fixo em BRLA e 1:1 sem taxa em BRS.
           </p>
 
           <p className="text-sm text-gray-600 pt-4 border-t border-gray-200">

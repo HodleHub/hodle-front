@@ -84,7 +84,7 @@ Produção exige conta aprovada em KYC ou KYB, chave de produção e habilitaç�
 
 ## Preço
 
-A tabela comercial por volume publica faixas de 2% a 0,5%, com mínimo de R$ 0,75, para operações abrangidas por uma proposta ou contrato que adote essas condições. API payout, Lightning e wallet podem ter tarifas próprias. Confira o fluxo e a condição da conta em https://hodle.com.br/precos e valide a taxa e o total na cotação antes de confirmar. Transferência entre carteiras Hodle na mesma rede é sem custo nas combinações previstas; transferências entre redes têm condições próprias.
+A tabela comercial por volume publica faixas de 1% a 0,5% para USDT e USDC, com mínimo de R$ 0,75 (BRLA a R$ 1,00 fixo e BRS 1:1 sem taxa), para operações abrangidas por uma proposta ou contrato que adote essas condições. API payout, Lightning e wallet podem ter tarifas próprias. Confira o fluxo e a condição da conta em https://hodle.com.br/precos e valide a taxa e o total na cotação antes de confirmar. Transferência entre carteiras Hodle na mesma rede é sem custo nas combinações previstas; transferências entre redes têm condições próprias.
 
 ## Falar com a Hodle
 

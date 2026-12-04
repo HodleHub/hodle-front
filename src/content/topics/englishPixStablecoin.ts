@@ -152,7 +152,7 @@ export const englishPixStablecoin: TopicPage = {
       id: 'pricing',
       kind: 'COMPARISON',
       heading: 'Published fees for Pix on-ramps and off-ramps',
-      body: 'Hodle publishes a commercial volume schedule from 2% to 0.5%, with a BRL 0.75 minimum, for operations covered by a proposal or contract that adopts those terms. API payouts, Lightning and wallet flows may have their own pricing. Check the account terms and the operation’s quote before confirming.',
+      body: 'Hodle publishes a commercial volume schedule from 1% to 0.5% for USDT and USDC, with a BRL 0.75 minimum, for operations covered by a proposal or contract that adopts those terms. API payouts, Lightning and wallet flows may have their own pricing. Check the account terms and the operation’s quote before confirming.',
       bullets: [],
       icons: [],
       comparison: {
@@ -160,11 +160,11 @@ export const englishPixStablecoin: TopicPage = {
         rows: [
           [
             'Commercial volume schedule',
-            'For covered operations: 2% up to BRL 100,000 monthly volume; intermediate tiers of 1.6%, 1.25%, 0.95% and 0.7%; 0.5% above BRL 5 million. Minimum BRL 0.75. This does not automatically price every endpoint.',
+            'For covered operations: 1% up to BRL 100,000 monthly volume; intermediate tiers of 0.9%, 0.8%, 0.7% and 0.6%; 0.5% above BRL 5 million. Minimum BRL 0.75. This does not automatically price every endpoint.',
           ],
           [
             'Service fee example',
-            'For an operation covered by the commercial schedule, BRL 1,000 at the 2% tier means a BRL 20 service fee. This is not an exchange-rate quote or a promised net token amount.',
+            'For an operation covered by the commercial schedule, BRL 1,000 at the 1% tier means a BRL 10 service fee. This is not an exchange-rate quote or a promised net token amount.',
           ],
           [
             'Named business account issuance',

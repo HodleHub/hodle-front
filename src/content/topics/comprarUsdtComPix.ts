@@ -150,11 +150,11 @@ export const comprarUsdtComPix: TopicPage = {
       "id": "taxas-e-cotacao",
       "kind": "PROSE",
       "heading": "Quanto custa comprar USDT com Pix",
-      "body": "A tabela comercial por volume em /precos vai de 2% a 0,5%, com mínimo de R$ 0,75, para operações abrangidas pela proposta ou contrato. Ela não define automaticamente a tarifa de todo fluxo de compra. Confira a condição da conta, a composição da cotação e o total de USDT a receber antes de confirmar.",
+      "body": "A tabela comercial por volume em /precos vai de 1% a 0,5%, com mínimo de R$ 0,75, para operações abrangidas pela proposta ou contrato. Ela não define automaticamente a tarifa de todo fluxo de compra. Confira a condição da conta, a composição da cotação e o total de USDT a receber antes de confirmar.",
       "bullets": [
-        "Exemplo somente para uma operação abrangida pela tabela comercial, não uma cotação: numa compra de R$ 1.000 na faixa de 2%, a taxa de serviço é R$ 20.",
+        "Exemplo somente para uma operação abrangida pela tabela comercial, não uma cotação: numa compra de R$ 1.000 na faixa de 1%, a taxa de serviço é R$ 10.",
         "Se considerarmos apenas essa taxa, restam R$ 980 para a conversão. A quantidade de USDT depende do preço e da composição final informados na operação; não é possível deduzi-la desta conta.",
-        "Para R$ 20 na mesma faixa, o percentual daria R$ 0,40, mas o mínimo da tabela resulta em R$ 0,75. O exemplo não afirma que todo fluxo aceite esse ticket."
+        "Para R$ 20 na mesma faixa, o percentual daria R$ 0,20, mas o mínimo da tabela resulta em R$ 0,75. O exemplo não afirma que todo fluxo aceite esse ticket."
       ],
       "icons": [],
       "comparison": null,
@@ -230,7 +230,7 @@ export const comprarUsdtComPix: TopicPage = {
     {
       question: 'Qual a taxa para comprar USDT com Pix?',
       answer:
-        'A tabela comercial por volume vai de 2% a 0,5%, com mínimo de R$ 0,75, quando a proposta ou contrato abrange a operação. O fluxo de compra pode ter precificação específica. Confira taxa, cotação e quantidade final de USDT antes de confirmar; o percentual isolado não determina o total recebido.',
+        'A tabela comercial por volume vai de 1% a 0,5%, com mínimo de R$ 0,75, quando a proposta ou contrato abrange a operação. O fluxo de compra pode ter precificação específica. Confira taxa, cotação e quantidade final de USDT antes de confirmar; o percentual isolado não determina o total recebido.',
     },
     {
       question: 'Precisa de KYC?',
