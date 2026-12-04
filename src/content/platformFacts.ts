@@ -51,7 +51,7 @@ export const platformFacts: TopicSection[] = [
     id: 'custos-da-integracao',
     kind: 'COMPARISON',
     heading: 'Quanto custa integrar Pix e stablecoin',
-    body: 'A tabela comercial por volume publica faixas de 2% a 0,5%, com mínimo de R$ 0,75, para operações abrangidas por uma proposta ou contrato que adote essas condições. API payout, Lightning e wallet podem ter regras próprias. Confira o fluxo, a condição da conta e a cotação antes de confirmar.',
+    body: 'A tabela comercial por volume publica faixas de 1% a 0,5% para USDT e USDC, com mínimo de R$ 0,75, para operações abrangidas por uma proposta ou contrato que adote essas condições. API payout, Lightning e wallet podem ter regras próprias. Confira o fluxo, a condição da conta e a cotação antes de confirmar.',
     bullets: [],
     icons: [],
     code: null,
@@ -61,11 +61,11 @@ export const platformFacts: TopicSection[] = [
       rows: [
         [
           'Tabela comercial por volume',
-          'Para operações abrangidas pela tabela: 2% até R$ 100 mil de volume mensal; faixas intermediárias de 1,6%, 1,25%, 0,95% e 0,7%; 0,5% acima de R$ 5 milhões. Mínimo de R$ 0,75. Não define automaticamente a tarifa de cada endpoint.',
+          'Para operações abrangidas pela tabela: 1% até R$ 100 mil de volume mensal; faixas intermediárias de 0,9%, 0,8%, 0,7% e 0,6%; 0,5% acima de R$ 5 milhões. Mínimo de R$ 0,75. Não define automaticamente a tarifa de cada endpoint.',
         ],
         [
           'Exemplo de taxa de serviço',
-          'Uma operação de R$ 1.000 na faixa de 2% tem R$ 20 de taxa de serviço. Isso não é uma cotação de câmbio nem uma promessa de quantidade líquida de tokens.',
+          'Uma operação de R$ 1.000 na faixa de 1% tem R$ 10 de taxa de serviço. Isso não é uma cotação de câmbio nem uma promessa de quantidade líquida de tokens.',
         ],
         [
           'Emissão de conta nominal PJ',

@@ -64,7 +64,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Quais são as taxas cobradas?',
     answer:
-      'A página de preços publica uma tabela comercial por volume de 2% a 0,5%, com mínimo de R$ 0,75, para operações abrangidas pela condição contratada. API payout, Lightning e wallet podem ter tarifas próprias; confirme taxa e total na cotação do fluxo. Transferência entre carteiras Hodle na mesma rede é sem custo nas combinações previstas na página de preços.',
+      'A página de preços publica uma tabela comercial por volume de 1% a 0,5% para USDT e USDC, com mínimo de R$ 0,75 (BRLA a R$ 1,00 fixo e BRS 1:1 sem taxa), para operações abrangidas pela condição contratada. API payout, Lightning e wallet podem ter tarifas próprias; confirme taxa e total na cotação do fluxo. Transferência entre carteiras Hodle na mesma rede é sem custo nas combinações previstas na página de preços.',
     link: { text: 'página de preços', href: '/precos' },
   },
   {
