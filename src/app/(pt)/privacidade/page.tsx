@@ -25,13 +25,15 @@ const sections = [
     content: (
       <>
         <p className="uppercase font-medium text-gray-600">
-          A Hodle é uma plataforma tecnológica que facilita a interação do
-          usuário com redes blockchain, incluindo Bitcoin, Lightning Network e
-          Liquid Network. Ao utilizar a Hodle, você reconhece que somos
-          fornecedores de tecnologia que viabilizam sua interação com a
-          blockchain. Devido à natureza descentralizada das carteiras digitais,
-          a Hodle não possui capacidade técnica de impedir o acesso do usuário à
-          sua própria carteira e aos ativos nela contidos.
+          A Hodle é uma plataforma tecnológica, acessível pelo site hodle.com.br
+          e pelo aplicativo Hodle para Android e iOS, que facilita a interação
+          do usuário com redes blockchain públicas, como Bitcoin, Lightning
+          Network, Liquid Network, redes compatíveis com Ethereum (EVM) e
+          Solana. Ao utilizar a Hodle, você reconhece que somos fornecedores de
+          tecnologia que viabilizam sua interação com a blockchain. Devido à
+          natureza descentralizada das carteiras digitais, a Hodle não possui
+          capacidade técnica de impedir o acesso do usuário à sua própria
+          carteira e aos ativos nela contidos.
         </p>
         <p className="uppercase font-medium text-gray-600 mt-3">
           Esta Política deve ser lida em conjunto com os{' '}
@@ -75,22 +77,38 @@ const sections = [
         <ul className="list-disc pl-6 space-y-1 text-gray-600">
           <li>
             <strong>Dados Cadastrais:</strong> e-mail, telefone e senha
-            (armazenada de forma criptografada).
+            (armazenada de forma criptografada). Se você entrar com a sua conta
+            Apple ou Google, recebemos delas apenas o nome e o e-mail que você
+            autorizar.
           </li>
           <li>
-            <strong>Identificadores On-chain:</strong> endereços de carteira
-            pública nas redes Bitcoin, Lightning Network e Liquid Network.
+            <strong>Dados Fiscais:</strong> CPF, data de nascimento e endereço,
+            informados para habilitar o Pix.
+          </li>
+          <li>
+            <strong>Identificadores On-chain:</strong> endereços públicos de
+            carteira nas redes em que a sua conta opera.
+          </li>
+          <li>
+            <strong>Dados Transacionais:</strong> chaves Pix e dados de
+            destinatários informados por você, valores, tarifas, saldos e
+            histórico de operações.
           </li>
           <li>
             <strong>Dados de Segurança:</strong> PIN de acesso (utilizado para
-            criptografia local de chaves privadas).
+            criptografia local de chaves privadas) e chaves públicas de passkeys
+            cadastradas.
+          </li>
+          <li>
+            <strong>Mensagens de Suporte:</strong> mensagens e arquivos que você
+            enviar pelo chat de ajuda do site ou do aplicativo.
           </li>
         </ul>
         <p className="text-gray-600 mt-3">
-          <strong>Finalidade:</strong> identificação básica do usuário,
-          comunicação de suporte, segurança da conta, criptografia de chaves
-          privadas e viabilização técnica da plataforma para leitura de saldos e
-          histórico nas redes blockchain.
+          <strong>Finalidade:</strong> identificação do usuário, comunicação e
+          atendimento de suporte, segurança da conta, criptografia de chaves
+          privadas, execução das operações solicitadas e viabilização técnica da
+          plataforma para leitura de saldos e histórico nas redes blockchain.
         </p>
         <h3 className="font-semibold text-foreground mt-6 mb-2">
           3.2. Dados coletados por/para Parceiros de Infraestrutura
@@ -98,8 +116,15 @@ const sections = [
         <ul className="list-disc pl-6 space-y-1 text-gray-600">
           <li>
             <strong>Dados de KYC/Compliance:</strong> nome completo, documentos
-            de identificação (RG/CPF/CNH), comprovante de residência e biometria
-            facial (selfie).
+            de identificação (RG/CPF/CNH) e suas fotos, comprovante de
+            residência e biometria facial.
+          </li>
+          <li>
+            <strong>Prova de Vida:</strong> verificação facial ao vivo feita
+            pela câmera do aparelho, para confirmar que a pessoa presente é a
+            titular do documento. As imagens são tratadas por parceiro
+            especializado em verificação de identidade, apenas para essa
+            finalidade.
           </li>
         </ul>
         <p className="text-gray-600 mt-3">
@@ -110,7 +135,44 @@ const sections = [
           entrada e saída de moeda fiduciária (Pix).
         </p>
         <h3 className="font-semibold text-foreground mt-6 mb-2">
-          3.3. Dados Técnicos e de Navegação
+          3.3. Dados do Aplicativo e do Aparelho
+        </h3>
+        <ul className="list-disc pl-6 space-y-1 text-gray-600">
+          <li>
+            <strong>Verificação de integridade:</strong> o aplicativo usa os
+            serviços de integridade do próprio sistema operacional (App Attest
+            no iOS e Play Integrity no Android) para confirmar que as
+            requisições vêm do aplicativo original em um aparelho não
+            adulterado. Recebemos o resultado dessa verificação e um
+            identificador de instalação gerado pelo aplicativo.
+          </li>
+          <li>
+            <strong>Código por e-mail:</strong> ao entrar em um aparelho novo,
+            ou quando a verificação de integridade não puder ser concluída,
+            podemos enviar um código de confirmação para o seu e-mail.
+          </li>
+          <li>
+            <strong>Biometria do aparelho:</strong> Face ID, impressão digital e
+            passkeys são verificados pelo próprio aparelho. A Hodle não recebe
+            nem armazena seus dados biométricos do aparelho; recebe apenas a
+            confirmação de que a verificação foi feita.
+          </li>
+          <li>
+            <strong>Câmera:</strong> usada somente quando você fotografa seus
+            documentos ou faz a prova de vida.
+          </li>
+        </ul>
+        <p className="text-gray-600 mt-3">
+          O aplicativo não acessa sua localização, seus contatos, seu microfone
+          ou seus arquivos, e não exibe anúncios.
+        </p>
+        <p className="text-gray-600 mt-3">
+          <strong>Finalidade:</strong> segurança da conta, prevenção a fraudes e
+          uso automatizado da plataforma, e cumprimento das obrigações de
+          verificação de identidade.
+        </p>
+        <h3 className="font-semibold text-foreground mt-6 mb-2">
+          3.4. Dados Técnicos e de Navegação
         </h3>
         <ul className="list-disc pl-6 space-y-1 text-gray-600">
           <li>
@@ -134,8 +196,8 @@ const sections = [
         <ul className="list-disc pl-6 space-y-2 text-gray-600">
           <li>
             <strong>Fornecimento dos serviços:</strong> manter, customizar e
-            melhorar a plataforma e seus serviços, incluindo a integração com
-            redes Bitcoin, Lightning Network e Liquid Network.
+            melhorar a plataforma e seus serviços, incluindo a integração com as
+            redes blockchain em que a sua conta opera.
           </li>
           <li>
             <strong>Segurança e proteção:</strong> investigar e impedir
@@ -173,12 +235,12 @@ const sections = [
     content: (
       <p className="text-gray-600">
         O Usuário declara estar ciente de que as transações realizadas através
-        da Hodle são registradas em blockchains públicas (Bitcoin, Lightning
-        Network e Liquid Network). Por design tecnológico, os dados gravados na
-        blockchain (incluindo endereços de carteira e valores de transferência)
-        são imutáveis, transparentes e públicos por natureza. O exercício de
-        direitos de privacidade, como exclusão ou retificação, não é
-        tecnicamente possível em registros on-chain.
+        da Hodle são registradas em blockchains públicas. Por design
+        tecnológico, os dados gravados na blockchain (incluindo endereços de
+        carteira e valores de transferência) são imutáveis, transparentes e
+        públicos por natureza. O exercício de direitos de privacidade, como
+        exclusão ou retificação, não é tecnicamente possível em registros
+        on-chain.
       </p>
     ),
   },
@@ -200,6 +262,11 @@ const sections = [
             O compartilhamento de dados pessoais e transacionais é estritamente
             necessário para viabilizar a conversão de moeda fiduciária via Pix e
             demais operações oferecidas pela plataforma.
+          </li>
+          <li>
+            Com prestadores de serviço que operam em nome da Hodle, como
+            hospedagem, envio de e-mails, atendimento por chat e verificação de
+            identidade, sob contrato e apenas para essas finalidades.
           </li>
           <li>
             A fim de prevenir danos à Empresa ou aos usuários, ou em caso de
@@ -235,7 +302,13 @@ const sections = [
             As chaves privadas do usuário são criptografadas localmente
             utilizando o PIN do usuário e nunca são transmitidas em texto
             aberto. A Hodle não possui acesso às chaves privadas
-            descriptografadas do usuário.
+            descriptografadas do usuário. No aplicativo, as chaves e a frase de
+            recuperação são geradas e guardadas no próprio aparelho, no
+            armazenamento seguro do sistema operacional.
+          </li>
+          <li>
+            O aplicativo verifica a integridade do aparelho e do próprio
+            aplicativo antes de operações sensíveis, como cadastro e login.
           </li>
           <li>
             Senhas são armazenadas utilizando funções de hash criptográficas
@@ -319,7 +392,47 @@ const sections = [
     ),
   },
   {
-    title: 'Cláusula 11 - Comunicações Eletrônicas',
+    title: 'Cláusula 11 - Retenção dos Dados',
+    content: (
+      <p className="text-gray-600">
+        Mantemos os dados pessoais enquanto a sua conta estiver ativa e, depois
+        disso, apenas pelo prazo necessário para cumprir obrigações legais e
+        regulatórias (inclusive as normas de prevenção à lavagem de dinheiro),
+        resolver disputas e exercer direitos em processos. Encerrados esses
+        prazos, os dados são eliminados ou anonimizados.
+      </p>
+    ),
+  },
+  {
+    title: 'Cláusula 12 - Exclusão da Conta',
+    content: (
+      <p className="text-gray-600">
+        Você pode pedir a exclusão da sua conta a qualquer momento, no
+        aplicativo em Conta &gt; Excluir conta ou pela página{' '}
+        <Link
+          href="/excluir-conta"
+          className="text-foreground underline underline-offset-2 hover:text-gray-600"
+        >
+          hodle.com.br/excluir-conta
+        </Link>
+        . Com a exclusão, apagamos os seus dados cadastrais, salvo os que
+        precisamos guardar pelos prazos legais da Cláusula 11. Registros em
+        blockchain não podem ser apagados (Cláusula 6).
+      </p>
+    ),
+  },
+  {
+    title: 'Cláusula 13 - Menores de Idade',
+    content: (
+      <p className="text-gray-600">
+        A Hodle é destinada apenas a pessoas com 18 anos ou mais, residentes no
+        Brasil. Não coletamos intencionalmente dados de menores de idade; se
+        identificarmos uma conta de menor, ela será encerrada.
+      </p>
+    ),
+  },
+  {
+    title: 'Cláusula 14 - Comunicações Eletrônicas',
     content: (
       <p className="text-gray-600">
         O usuário concorda expressamente em receber todas as comunicações,
@@ -329,7 +442,7 @@ const sections = [
     ),
   },
   {
-    title: 'Cláusula 12 - Transferência de Dados',
+    title: 'Cláusula 15 - Transferência de Dados',
     content: (
       <p className="text-gray-600">
         Em caso de fusão, aquisição ou venda de ativos da Hodle, os dados podem
@@ -341,7 +454,7 @@ const sections = [
     ),
   },
   {
-    title: 'Cláusula 13 - Alterações desta Política',
+    title: 'Cláusula 16 - Alterações desta Política',
     content: (
       <p className="text-gray-600">
         Se realizarmos alterações materiais a esta Política, iremos notificá-lo
@@ -352,7 +465,7 @@ const sections = [
     ),
   },
   {
-    title: 'Cláusula 14 - Contato',
+    title: 'Cláusula 17 - Contato',
     content: (
       <p className="text-gray-600">
         Se você tiver qualquer dúvida sobre esta Política ou sobre como
@@ -385,17 +498,17 @@ export default function PrivacyPage() {
             Política de Privacidade
           </h1>
           <p className="text-sm text-gray-500">
-            Última atualização: julho de 2026
+            Última atualização: dezembro de 2026
           </p>
         </div>
 
         <p className="text-[15px] text-gray-600 leading-relaxed mb-12">
-          A presente Política de Privacidade (&ldquo;Política&rdquo;) descreve os
-          termos e condições sob os quais a Hodle (&ldquo;Nós&rdquo;,
+          A presente Política de Privacidade (&ldquo;Política&rdquo;) descreve
+          os termos e condições sob os quais a Hodle (&ldquo;Nós&rdquo;,
           &ldquo;Empresa&rdquo;), pessoa jurídica inscrita no CNPJ sob o nº
           63.673.264/0001-26, com sede na República Federativa do Brasil, trata
-          informações e dados em relação à plataforma Hodle, acessível através do
-          domínio hodle.com.br.
+          informações e dados em relação à plataforma Hodle, acessível através
+          do domínio hodle.com.br e do aplicativo Hodle para Android e iOS.
         </p>
 
         <div className="prose prose-gray max-w-none space-y-8 text-gray-600 leading-relaxed">
