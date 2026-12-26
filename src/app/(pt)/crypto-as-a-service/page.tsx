@@ -140,13 +140,13 @@ const WHITELABEL_ITEMS = [
   'Logo, cor de marca e domínio próprio',
   'KYC e KYB embutidos no seu fluxo',
   'Modo headless para quem quer desenhar a tela',
-  'Sandbox para testar antes de qualquer contrato',
+  'Documentação aberta antes de qualquer contrato',
 ] as const
 
 const API_ITEMS = [
   'REST + OpenAPI',
   'Webhooks e callbacks em tempo real',
-  'Sandbox com as mesmas rotas da produção',
+  'Exemplos de requisição por endpoint',
   'Feita também para agentes de IA integrarem sozinhos',
 ] as const
 
@@ -621,7 +621,7 @@ export default function CaasPage() {
             </h2>
             <p className="text-lg text-gray-400 max-w-[600px] mx-auto mb-9 leading-relaxed">
               Conte o volume, o ativo e a rede que o seu produto precisa. A
-              gente devolve um desenho de integração e um acesso ao sandbox.
+              gente devolve um desenho de integração e os próximos passos.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center mb-7">

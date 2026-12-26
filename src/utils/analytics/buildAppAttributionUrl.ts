@@ -5,7 +5,7 @@ type BuildAppAttributionUrlResult = BuildAppAttributionUrlSuccess | BuildAppAttr
 
 /** Carries bounded acquisition context to the app without replacing its existing campaign or routing parameters. */
 export const buildAppAttributionUrl = ({ url, source, landing, medium, campaign }: BuildAppAttributionUrlArgs): BuildAppAttributionUrlResult => {
-  if (!['app.hodle.com.br', 'app-sandbox.hodle.com.br'].includes(url.hostname) || url.protocol !== 'https:') return { success: false, error: 'Not the Hodle app' }
+  if (url.hostname !== 'app.hodle.com.br' || url.protocol !== 'https:') return { success: false, error: 'Not the Hodle app' }
 
   const target: URL = new URL(url.href)
   const values: Record<string, string> = { utm_source: source, utm_medium: medium, utm_campaign: campaign, hodle_landing: landing }

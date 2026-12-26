@@ -6,7 +6,7 @@
  * @typedef {RequestHodleSuccess | RequestHodleError} RequestHodleResult
  */
 
-const allowedOrigins = ['https://sandbox-api.hodle.com.br', 'https://api.hodle.com.br']
+const allowedOrigins = ['https://api.hodle.com.br']
 const requestTimeoutMs = 10000
 
 /** Sends one request without automatically retrying a financial operation.

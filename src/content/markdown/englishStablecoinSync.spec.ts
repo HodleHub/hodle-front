@@ -5,7 +5,7 @@ import { englishStablecoinTopics } from '../topics/englishStablecoinApi'
 import { getMarkdownDocument } from '../../utils/getMarkdownDocument'
 import { isKnownSitePath } from '../../utils/isKnownSitePath'
 import { markdownPaths } from './markdownPaths'
-import { sandboxQuote } from '../sandboxQuote'
+import { quoteExample } from '../quoteExample'
 
 it.each(englishStablecoinTopics)('keeps $slug discoverable with a synchronized Markdown mirror', (topic) => {
   const pathname = `/${topic.slug}`
@@ -17,7 +17,7 @@ it.each(englishStablecoinTopics)('keeps $slug discoverable with a synchronized M
   expect(document).toContain(`# ${topic.h1}`)
   expect(document).toContain(`Canonical source: https://hodle.com.br${pathname}`)
   expect(document).toContain(topic.updatedAt)
-  expect(document).toContain(sandboxQuote.snippet)
+  expect(document).toContain(quoteExample.snippet)
 
   for (const section of topic.sections) {
     expect(document).toContain(`## ${section.heading}`)

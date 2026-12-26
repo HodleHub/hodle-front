@@ -114,7 +114,7 @@ export const sobre: InfoPage = {
       {
         label: 'Documentação para desenvolvedores',
         href: '/desenvolvedores',
-        description: 'API, OpenAPI, autenticação, webhooks e sandbox.',
+        description: 'API, OpenAPI, autenticação e webhooks.',
       },
     ],
   },

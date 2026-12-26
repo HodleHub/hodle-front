@@ -14,7 +14,7 @@ export const contaDigitalPj: TopicPage = {
     "subcontas"
   ],
   "primaryKeyword": "conta digital PJ",
-  "updatedAt": "2026-09-30T00:00:00-03:00",
+  "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
   "kicker": "DISPONÍVEL SÓ EM PRODUÇÃO",
@@ -84,8 +84,8 @@ export const contaDigitalPj: TopicPage = {
     {
       "id": "disponibilidade",
       "kind": "PROSE",
-      "heading": "Disponível só em produção",
-      "body": "A conta nominal envolve abertura real em uma instituição parceira sob um documento real. Não existe conta nominal equivalente em sandbox. O teste dos fluxos de API não substitui a abertura nem a aprovação da conta empresarial.\n\nOs fluxos de depósito e payout que constam na cobertura do sandbox podem ser testados separadamente. Para a conta PJ, prepare o cadastro e acompanhe a aprovação em produção com o time da Hodle.",
+      "heading": "A abertura depende de aprovação",
+      "body": "A conta nominal envolve abertura real em uma instituição parceira sob um documento real. A integração com a API não substitui a abertura nem a aprovação da conta empresarial.\n\nPrepare o cadastro da empresa e acompanhe a aprovação com o time da Hodle.",
       "bullets": [],
       "icons": [],
       "comparison": null,
@@ -118,10 +118,6 @@ export const contaDigitalPj: TopicPage = {
     {
       "question": "Posso abrir uma conta PJ pela API da Hodle?",
       "answer": "Confirme com o time o fluxo de abertura disponível para o seu projeto. A existência de subcontas na API não significa abertura automática de conta bancária; onboarding, aprovação da instituição e KYB continuam necessários."
-    },
-    {
-      "question": "A conta PJ pode ser testada em sandbox?",
-      "answer": "Não. A conta nominal está disponível só em produção. Outros fluxos da API podem ter cobertura de sandbox, conforme a documentação."
     },
     {
       "question": "Criar uma subconta já abre uma conta bancária?",

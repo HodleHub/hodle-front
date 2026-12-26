@@ -12,7 +12,7 @@ uma página vazia com status 200.
 - [Home](https://hodle.com.br/) — o que a Hodle faz
 - [llms.txt](https://hodle.com.br/llms.txt) — resumo legível por máquina, com o mapa do site
 - [sitemap.xml](https://hodle.com.br/sitemap.xml) — todas as URLs indexáveis
-- [Desenvolvedores](https://hodle.com.br/desenvolvedores) — OpenAPI, autenticação, webhooks, sandbox
+- [Desenvolvedores](https://hodle.com.br/desenvolvedores) — OpenAPI, autenticação, webhooks
 - [openapi.json](https://hodle.com.br/openapi.json) — especificação OpenAPI 3.1 da API
 - [Documentação](https://docs.hodle.com.br) — guias por endpoint
 - [Preços](https://hodle.com.br/precos) · [FAQ](https://hodle.com.br/faq) · [Glossário](https://hodle.com.br/glossario) · [Artigos](https://hodle.com.br/articles)

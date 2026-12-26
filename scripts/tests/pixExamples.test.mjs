@@ -9,7 +9,7 @@ import { acceptDepositWebhook } from '../../public/examples/pix/acceptDepositWeb
 import { readStatement } from '../../public/examples/pix/readStatement.mjs'
 import { createPaymentLink } from '../../public/examples/pix/createPaymentLink.mjs'
 
-const sandboxConfig = { baseUrl: 'https://sandbox-api.hodle.com.br', apiKey: 'hodle_test_example' }
+const apiConfig = { baseUrl: 'https://api.hodle.com.br', apiKey: 'hodle_live_example' }
 const timestamp = '1790035200'
 const secret = 'example-secret-for-local-tests-only'
 const rawBody = Buffer.from('{"event":"DEPOSIT_ASSET_FAILED","data":{"eventId":"event-1","externalId":"order-1"}}')
@@ -18,30 +18,30 @@ const signedDelivery = { rawBody, signature, timestamp, secret, nowSeconds: Numb
 
 test('deposit example sends centavos, Bearer auth and parses the top-level response', async () => {
   const result = await createPixDeposit({
-    ...sandboxConfig,
+    ...apiConfig,
     externalId: 'order-1',
     address: '0x1111111111111111111111111111111111111111',
     valueCents: 2500,
     fetchImpl: async (url, options) => {
-      assert.equal(url, `${sandboxConfig.baseUrl}/api/deposit/asset`)
-      assert.equal(options.headers.Authorization, 'Bearer hodle_test_example')
+      assert.equal(url, `${apiConfig.baseUrl}/api/deposit/asset`)
+      assert.equal(options.headers.Authorization, 'Bearer hodle_live_example')
       assert.equal(options.redirect, 'error')
       assert.deepEqual(JSON.parse(options.body), {
         externalId: 'order-1', value: 2500, asset: 'USDC', network: 'base',
         address: '0x1111111111111111111111111111111111111111',
       })
 
-      return Response.json({ success: true, externalId: 'order-1', qrCode: 'sandbox-br-code' })
+      return Response.json({ success: true, externalId: 'order-1', qrCode: 'example-br-code' })
     },
   })
 
-  assert.deepEqual(result, { success: true, externalId: 'order-1', qrCode: 'sandbox-br-code' })
+  assert.deepEqual(result, { success: true, externalId: 'order-1', qrCode: 'example-br-code' })
 })
 
 test('an uncertain POST is sent once and never retried automatically', async () => {
   const calls = []
   const result = await createPixDeposit({
-    ...sandboxConfig, externalId: 'order-1', address: '0x1111111111111111111111111111111111111111', valueCents: 2500,
+    ...apiConfig, externalId: 'order-1', address: '0x1111111111111111111111111111111111111111', valueCents: 2500,
     fetchImpl: async (url) => {
       calls.push(url)
 
@@ -56,7 +56,7 @@ test('an uncertain POST is sent once and never retried automatically', async () 
 
 test('deposit GET encodes externalId and preserves FIAT_PAID instead of treating it as delivery', async () => {
   const result = await getPixDeposit({
-    ...sandboxConfig, externalId: 'order/1',
+    ...apiConfig, externalId: 'order/1',
     fetchImpl: async (url) => {
       assert.match(url, /order%2F1$/)
 
@@ -77,7 +77,7 @@ test('HTTP failures, malformed JSON and application failures do not become succe
   ]
 
   for (const response of responses) {
-    const result = await requestHodle({ ...sandboxConfig, path: '/api/checkout/products', fetchImpl: async () => response })
+    const result = await requestHodle({ ...apiConfig, path: '/api/checkout/products', fetchImpl: async () => response })
 
     assert.equal(result.success, false)
   }
@@ -151,7 +151,7 @@ test('an inbox persistence failure is not acknowledged as processed', async () =
 test('statement pagination preserves its window and all decimal-string amounts', async () => {
   const calls = []
   const result = await readStatement({
-    ...sandboxConfig, from: '2026-09-01T00:00:00Z', to: '2026-09-02T00:00:00Z',
+    ...apiConfig, from: '2026-09-01T00:00:00Z', to: '2026-09-02T00:00:00Z',
     fetchImpl: async (url) => {
       const query = new URL(url).searchParams
 
@@ -175,7 +175,7 @@ test('statement pagination preserves its window and all decimal-string amounts',
 
 test('repeated cursors fail closed instead of looping or presenting a partial statement', async () => {
   const result = await readStatement({
-    ...sandboxConfig, from: '2026-09-01T00:00:00Z', to: '2026-09-02T00:00:00Z',
+    ...apiConfig, from: '2026-09-01T00:00:00Z', to: '2026-09-02T00:00:00Z',
     fetchImpl: async () => Response.json({ success: true, data: { operations: [], nextCursor: 'same' } }),
   })
 

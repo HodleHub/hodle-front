@@ -19,11 +19,7 @@ export const platformFacts: TopicSection[] = [
         ],
         [
           'KYC e KYB',
-          'Verificação de pessoa física ou jurídica e habilitação do fluxo são requisitos de produção. Testar no sandbox não aprova uma conta de produção.',
-        ],
-        [
-          'Sandbox',
-          'Cadastro separado em app-sandbox.hodle.com.br e chave de teste. As operações suportadas usam Base Sepolia; Pix é simulado, sem movimentação de reais.',
+          'Verificação de pessoa física ou jurídica e habilitação do fluxo são requisitos de produção.',
         ],
         [
           'Produção',
@@ -40,7 +36,6 @@ export const platformFacts: TopicSection[] = [
       { label: 'Modelo de autorização e seleção da wallet', href: 'https://docs.hodle.com.br/docs/wallet-keys' },
       { label: 'API e recursos para desenvolvedores', href: '/desenvolvedores' },
       { label: 'English: Pix stablecoin API', href: '/en/pix-stablecoin-api' },
-      { label: 'Cobertura do sandbox', href: 'https://docs.hodle.com.br/docs/sandbox' },
       {
         label: 'KYC e operações de terceiros',
         href: 'https://docs.hodle.com.br/docs/kyc',

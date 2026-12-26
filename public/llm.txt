@@ -22,7 +22,7 @@
 - OpenAPI 3.1 description: https://hodle.com.br/openapi.json
 - API catalog (RFC 9727): https://hodle.com.br/.well-known/api-catalog
 - Developer index: https://hodle.com.br/desenvolvedores
-- Sandbox: separate registration at https://app-sandbox.hodle.com.br and test API at https://sandbox-api.hodle.com.br. Supported flows use Base Sepolia and simulated Pix. BRS and nominal business accounts are production-only. See https://docs.hodle.com.br/docs/sandbox.
+- Environment: production API at https://api.hodle.com.br. There is no public test environment today. Production requires verification and flow-specific enablement. See https://docs.hodle.com.br/docs/integration-guide.
 - Webhooks are HMAC-signed.
 - `Accept: text/markdown` returns markdown at the same canonical URL. Dead paths return a real 404 with a markdown body. Full list in https://hodle.com.br/llms.txt
 

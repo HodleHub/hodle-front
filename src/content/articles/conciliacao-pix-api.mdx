@@ -2,6 +2,7 @@
 title: 'Conciliação Pix por API: extrato e paginação'
 description: 'Leia o extrato paginado da Hodle com Node.js e reconcilie operações Pix sem misturar moedas, confundir pagamento com entrega ou perder páginas.'
 date: '2026-09-22'
+updatedAt: '2026-12-26'
 category: 'engenharia'
 author: 'Equipe Hodle'
 authorRole: 'Produto e engenharia'
@@ -67,12 +68,12 @@ import { readStatement } from './readStatement.mjs'
 
 const apiKey = process.env.HODLE_API_KEY
 
-if (!apiKey?.startsWith('hodle_test_')) {
-  throw new Error('Configure uma chave hodle_test_ para este exemplo')
+if (!apiKey) {
+  throw new Error('Configure HODLE_API_KEY')
 }
 
 const result = await readStatement({
-  baseUrl: 'https://sandbox-api.hodle.com.br',
+  baseUrl: 'https://api.hodle.com.br',
   apiKey,
   from: '2026-09-01T00:00:00Z',
   to: '2026-09-02T00:00:00Z',
@@ -86,14 +87,13 @@ console.log({ operationsRead: result.operations.length })
 ```
 
 Execute `node statement.mjs`. Ajuste as datas para um intervalo em que sua conta
-de teste tenha operações. Uma lista vazia pode ser um resultado correto; ela não
+tenha operações. Uma lista vazia pode ser um resultado correto; ela não
 prova que a integração está quebrada. Este exemplo usa `Bearer` e não exibe o
 extrato completo no log.
 
-Os ambientes têm dados separados. A consulta de sandbox não retorna transações
-de produção. Para o uso real, configure o host e a chave de produção e confirme
-a aprovação cadastral e os recursos da conta. O teste local abaixo independe da
-disponibilidade do extrato no seu ambiente.
+Esta chamada só lê o extrato: ela não movimenta dinheiro. Confirme a aprovação
+cadastral e os recursos da conta antes de usar a leitura na sua operação. O teste
+local abaixo roda sem chave e não depende do extrato da sua conta.
 
 ## Demonstração técnica reproduzível: duas páginas e um cursor repetido
 

@@ -16,7 +16,7 @@ export const receberPixEmStablecoin: TopicPage = {
     'qr code estático pix',
     'receber pix em usdt',
   ],
-  updatedAt: '2026-09-22T00:00:00Z',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   ogImage: '/og-image-v2.png',
@@ -136,7 +136,7 @@ export const receberPixEmStablecoin: TopicPage = {
       id: 'conferir-antes-de-receber',
       kind: 'PROSE',
       heading: 'Antes do primeiro Pix: destino, habilitação e custo',
-      body: 'O recebimento automático por chave Pix estática entrega USDC na Base para a carteira externa padrão aprovada. Disponível só em produção: o sandbox da API não reproduz esse recebimento bancário automático.',
+      body: 'O recebimento automático por chave Pix estática entrega USDC na Base para a carteira externa padrão aprovada.',
       bullets: [
         'Confirme a verificação da conta e a habilitação comercial do recebimento automático.',
         'Cadastre e confira a carteira externa na whitelist, a rede Base e a seleção como destino padrão.',

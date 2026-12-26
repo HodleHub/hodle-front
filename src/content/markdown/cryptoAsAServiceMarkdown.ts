@@ -39,13 +39,13 @@ A Hodle entrega infraestrutura cripto para fintechs, PSPs, marketplaces, exchang
 - Logo, cor de marca e domínio próprio.
 - KYC e KYB embutidos no seu fluxo.
 - Modo headless para quem quer desenhar a tela.
-- Sandbox para testar antes de qualquer contrato.
+- Documentação aberta antes de qualquer contrato.
 
 ## API para desenvolvedores e agentes de IA
 
 - REST + OpenAPI.
 - Webhooks e callbacks em tempo real.
-- Sandbox com as mesmas rotas da produção.
+- Exemplos de requisição por endpoint.
 - Feita também para agentes de IA integrarem sozinhos.
 
 ## Quem é responsável por cada parte

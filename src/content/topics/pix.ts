@@ -14,7 +14,7 @@ export const pix: TopicPage = {
     "gateway pix"
   ],
   "primaryKeyword": "pix para empresas",
-  "updatedAt": "2026-09-29T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
   "kicker": "PIX PARA EMPRESAS",
@@ -142,7 +142,7 @@ export const pix: TopicPage = {
       "bullets": [
         "Defina se precisa de checkout, API de conversão ou conta nominal PJ.",
         "Confirme os requisitos de cadastro, recebimento de terceiros, taxas e limites.",
-        "Teste os fluxos de API cobertos pelo sandbox, sem movimentar dinheiro real.",
+        "Leia a documentação da API e trate falhas e estados pendentes na sua integração.",
         "Ative a operação em produção após as aprovações exigidas."
       ],
       "icons": [],

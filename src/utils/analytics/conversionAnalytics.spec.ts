@@ -48,9 +48,9 @@ it('preserves campaign information already attached to the destination', () => {
   expect(result.success && result.href).toContain('utm_source=partner')
 })
 
-it('tracks sandbox onboarding and carries its acquisition context', () => {
-  expect(getConversionTarget({ href: 'https://app-sandbox.hodle.com.br', origin: 'https://hodle.com.br' })).toMatchObject({ success: true, destination: 'sandbox' })
-  expect(buildAppAttributionUrl({ url: new URL('https://app-sandbox.hodle.com.br'), source: 'google', medium: 'organic', campaign: 'none', landing: '/api-pix' })).toMatchObject({ success: true })
+it('does not treat the offline sandbox as a conversion destination', () => {
+  expect(getConversionTarget({ href: 'https://app-sandbox.hodle.com.br', origin: 'https://hodle.com.br' })).toMatchObject({ success: false })
+  expect(buildAppAttributionUrl({ url: new URL('https://app-sandbox.hodle.com.br'), source: 'google', medium: 'organic', campaign: 'none', landing: '/api-pix' })).toMatchObject({ success: false })
 })
 
 it('does not accept inherited object keys as campaign sources', () => {

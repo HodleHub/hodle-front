@@ -23,7 +23,7 @@ const destinations = [
   {
     href: '/desenvolvedores',
     label: 'Desenvolvedores',
-    description: 'OpenAPI, autenticação, webhooks e sandbox.',
+    description: 'OpenAPI, autenticação e webhooks.',
   },
   {
     href: '/precos',

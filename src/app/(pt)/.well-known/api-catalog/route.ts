@@ -50,13 +50,6 @@ const linkset = {
           title: 'Hodle — contact',
         },
       ],
-      status: [
-        {
-          href: `${docsUrl}/docs/sandbox`,
-          type: 'text/html',
-          title: 'Sandbox environment',
-        },
-      ],
     },
   ],
 }

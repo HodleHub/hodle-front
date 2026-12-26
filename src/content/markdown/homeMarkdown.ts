@@ -50,7 +50,7 @@ A Hodle reúne produtos Pix, stablecoins e uma camada de software para integrar 
 Integre pagamentos com Pix e stablecoin usando REST, OpenAPI e webhooks. A disponibilidade depende do ativo, da rede, da operação e das permissões da conta.
 
 - \`POST /api/wallet/payout\` — inicia um Pix com saldo em stablecoin; acompanhe o status até a confirmação. [Ativos, redes e requisitos do payout](https://docs.hodle.com.br/docs/wallet-payout).
-- \`POST /api/lightning/invoice\` — em produção, o pagamento da invoice inicia o fluxo de Pix. A invoice de sandbox não é pagável.
+- \`POST /api/lightning/invoice\` — o pagamento da invoice inicia o fluxo de Pix.
 - \`POST /api/deposit/asset\` — cria uma cobrança Pix para entrega do ativo na rede habilitada. A confirmação do Pix e a entrega do ativo são etapas distintas. [Requisitos de depósito](https://docs.hodle.com.br/docs/deposit-asset).
 - \`POST /api/quote\` — preço indicativo e composição da taxa de um par BRL ↔ ativo.
 - \`GET /api/wallet\` — endereços e saldos por rede de uma carteira auto-custodial.
@@ -76,11 +76,9 @@ Após a confirmação, o destinatário recebe reais via Pix. O aceite da solicit
 | Bitcoin & Lightning | Fluxos de Bitcoin e Lightning, com condições próprias de confirmação e entrega. | Bitcoin, Lightning |
 | Redes | A presença no catálogo não habilita todos os fluxos. Confira a documentação da operação. | Arbitrum, Polygon, Base, Spark, Solana, Tron, Liquid |
 
-## Sandbox e acesso à produção
+## Acesso à produção
 
-Crie um cadastro separado em https://app-sandbox.hodle.com.br e use uma chave de teste. Os fluxos suportados usam ativos de teste em Base Sepolia; Pix é simulado, sem movimentação de reais. Consulte a [cobertura do sandbox](https://docs.hodle.com.br/docs/sandbox).
-
-Produção exige conta aprovada em KYC ou KYB, chave de produção e habilitação de cada fluxo. Testar no sandbox não aprova a conta nem libera todos os produtos em produção.
+Produção exige conta aprovada em KYC ou KYB, chave de produção e habilitação de cada fluxo. Comece pelo [guia de integração](https://docs.hodle.com.br/docs/integration-guide).
 
 ## Preço
 
@@ -96,7 +94,7 @@ A tabela comercial por volume publica faixas de 1% a 0,5% para USDT e USDC, com 
 
 - [Sobre a Hodle](https://hodle.com.br/sobre) — entidades, registros e o que a empresa é e não é.
 - [Contato](https://hodle.com.br/contato) — todos os canais oficiais.
-- [Desenvolvedores](https://hodle.com.br/desenvolvedores) — OpenAPI, autenticação, webhooks e sandbox.
+- [Desenvolvedores](https://hodle.com.br/desenvolvedores) — OpenAPI, autenticação e webhooks.
 - [Preços e taxas](https://hodle.com.br/precos) — a referência oficial de preço.
 - [Perguntas frequentes](https://hodle.com.br/faq)
 - [Glossário](https://hodle.com.br/glossario)

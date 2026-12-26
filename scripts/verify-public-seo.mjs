@@ -6,6 +6,7 @@ const pages = new Map()
 const images = new Set()
 const renderAssets = new Set()
 const crawlBudget = 1_500_000
+const offlineSandbox = /app-sandbox\.hodle\.com\.br|sandbox-api\.hodle\.com\.br|docs\.hodle\.com\.br\/docs\/sandbox/
 
 const fetchPage = async (pathname, headers = {}) => {
   const response = await fetch(new URL(pathname, base), {
@@ -82,7 +83,10 @@ for (const [pathname, html] of pages) {
   }
   assert.doesNotMatch(html, /"@type":"SoftwareApplication"/, `${pathname}: no inherited application offer`)
 }
-assert.match(home, /href="https:\/\/app-sandbox\.hodle\.com\.br\/?"/, 'Home must link to separate sandbox registration')
+assert.match(home, /href="https:\/\/docs\.hodle\.com\.br\/?"/, 'Home must link to the API documentation')
+for (const [pathname, html] of pages) {
+  assert.doesNotMatch(html, offlineSandbox, `${pathname}: must not offer the offline sandbox`)
+}
 
 for (const [pt, en] of [['/brs', '/en/brs'], ['/api-pix-stablecoin', '/en/pix-stablecoin-api'], ['/pix-para-llc', '/en/pix-for-llc']]) {
   for (const pathname of [pt, en]) {
@@ -98,7 +102,7 @@ for (const [pt, en] of [['/brs', '/en/brs'], ['/api-pix-stablecoin', '/en/pix-st
 const markdown = await fetchPage('/', { Accept: 'text/markdown' })
 assert.equal(markdown.response.status, 200)
 assert.match(markdown.response.headers.get('content-type') ?? '', /text\/markdown/)
-assert.match(markdown.body, /app-sandbox\.hodle\.com\.br/)
+assert.doesNotMatch(markdown.body, offlineSandbox)
 assert.doesNotMatch(markdown.body, /a liquidação é instantânea/)
 
 for (const pathname of ['/animation', '/create/lightning/seo-verification']) {
@@ -123,4 +127,4 @@ assert.ok(article?.includes('589'), 'PSAV article must cite the amendment')
 assert.ok(article?.includes('6 de novembro de 2026'), 'Article must distinguish the amended prohibition date')
 assert.ok(article?.includes('30 de outubro de 2026'), 'Article must retain the separate filing deadline')
 
-console.log(`SEO verification passed: ${urls.length} public URLs, ${renderAssets.size} JS/CSS assets and ${images.size} social images; crawl size budget, canonical, H1, language, indexability, JSON-LD, navigation, hreflang, Markdown, sandbox, utility noindex and 404 checks.`)
+console.log(`SEO verification passed: ${urls.length} public URLs, ${renderAssets.size} JS/CSS assets and ${images.size} social images; crawl size budget, canonical, H1, language, indexability, JSON-LD, navigation, hreflang, Markdown, no offline sandbox, utility noindex and 404 checks.`)

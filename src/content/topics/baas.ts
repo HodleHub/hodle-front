@@ -14,7 +14,7 @@ export const baas: TopicPage = {
     "contas digitais via API"
   ],
   "primaryKeyword": "BaaS",
-  "updatedAt": "2026-09-22T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
   "kicker": "INFRAESTRUTURA PARA FINTECHS",
@@ -114,7 +114,7 @@ export const baas: TopicPage = {
         "Cobertura: quais fluxos de Pix, ativos, redes e perfis de cliente estão disponíveis?",
         "Operação: como consultar status, conciliar, tratar falha, devolução e disputa?",
         "Comercial: quais taxas, limites, responsabilidades e condições estão no contrato?",
-        "Integração: o que pode ser testado em sandbox e o que depende de aprovação em produção?"
+        "Integração: o que dá para validar antes de operar e o que depende de aprovação?"
       ],
       "icons": [],
       "comparison": null,
@@ -124,8 +124,8 @@ export const baas: TopicPage = {
     {
       "id": "implantacao",
       "kind": "PROSE",
-      "heading": "Da integração em sandbox à operação aprovada",
-      "body": "Teste primeiro os fluxos de API cobertos pelo sandbox, sem dinheiro real. A abertura de conta nominal PJ está disponível só em produção e depende da análise cadastral e da aprovação aplicáveis.\n\nO primeiro passo com a Hodle é apresentar seu fluxo: quem são os clientes, quem recebe, quais valores circulam e qual é o destino dos recursos. Com esse desenho, o time confirma a combinação de software, parceiros e produtos disponível para o projeto.",
+      "heading": "Da integração à operação aprovada",
+      "body": "Comece pela documentação da API e pelos requisitos de cada fluxo. A abertura de conta nominal PJ depende da análise cadastral e da aprovação aplicáveis.\n\nO primeiro passo com a Hodle é apresentar seu fluxo: quem são os clientes, quem recebe, quais valores circulam e qual é o destino dos recursos. Com esse desenho, o time confirma a combinação de software, parceiros e produtos disponível para o projeto.",
       "bullets": [],
       "icons": [],
       "comparison": null,

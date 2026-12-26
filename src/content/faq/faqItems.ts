@@ -81,9 +81,4 @@ export const faqItems: FaqItem[] = [
     answer:
       'A API expõe endpoints para enviar e consultar o KYC dos usuários finais da sua plataforma, e o resultado chega por webhook quando o estado muda. O KYC é exigido para on-ramp e off-ramp. Você pode usar o embed pronto da Hodle ou enviar os dados pela API, mantendo a experiência dentro do seu produto.',
   },
-  {
-    question: 'Existe ambiente de sandbox para testar?',
-    answer:
-      'Sim. A API tem um ambiente de sandbox em sandbox-api.hodle.com.br, com USDB de teste na Base Sepolia e nenhum dinheiro real envolvido. As chaves de sandbox são criadas no painel e a especificação OpenAPI declara os dois servidores, produção e sandbox, para você apontar o cliente sem trocar código.',
-  },
 ]

@@ -22,16 +22,16 @@ export const ClosingCta = () => (
           Construa sua infraestrutura de pagamentos com a Hodle
         </h2>
         <p className="text-lg leading-relaxed text-[#525252] max-w-[600px]">
-          Crie uma conta separada no sandbox para testar os fluxos disponíveis sem movimentar reais, ou fale com o time sobre a integração do seu negócio.
+          Leia a documentação da API para planejar sua integração, ou fale com o time sobre o que o seu negócio precisa.
         </p>
         <div className="flex flex-wrap items-center gap-8 mt-2">
           <a
-            href="https://app-sandbox.hodle.com.br"
+            href={DOCS_URL}
             target="_blank"
             rel="noreferrer"
             className="lv2-btn lv2-sheen bg-[#0A0A0A] text-white font-medium text-base px-6 py-4 rounded-xl flex items-center gap-2.5"
           >
-            Começar no sandbox
+            Ver a documentação
             <PlayMark color="#EAB308" />
           </a>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="font-medium text-base hover:text-[#A16207]">
@@ -45,10 +45,10 @@ export const ClosingCta = () => (
           <div className="flex flex-col gap-3">
             <h3 className="text-lg font-medium">Comece sua integração</h3>
             <p className="text-base leading-relaxed text-[#525252]">
-              Consulte a cobertura do sandbox. O acesso à produção exige KYC ou KYB aprovado e habilitação dos fluxos que você vai usar.
+              Confira as chamadas de cada fluxo. O acesso à produção exige KYC ou KYB aprovado e habilitação dos fluxos que você vai usar.
             </p>
-            <a href={`${DOCS_URL}/docs/sandbox`} target="_blank" rel="noreferrer" className="font-medium flex items-center gap-2 hover:text-[#A16207]">
-              Guia do sandbox
+            <a href={`${DOCS_URL}/docs/integration-guide`} target="_blank" rel="noreferrer" className="font-medium flex items-center gap-2 hover:text-[#A16207]">
+              Guia de integração
               <PlayMark color="#0A0A0A" />
             </a>
           </div>

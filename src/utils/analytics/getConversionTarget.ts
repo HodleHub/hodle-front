@@ -1,5 +1,5 @@
 type GetConversionTargetArgs = { href: string; origin: string }
-type GetConversionTargetSuccess = { success: true; destination: 'sales' | 'docs' | 'app' | 'sandbox'; url: URL }
+type GetConversionTargetSuccess = { success: true; destination: 'sales' | 'docs' | 'app'; url: URL }
 type GetConversionTargetError = { success: false; error: string }
 type GetConversionTargetResult = GetConversionTargetSuccess | GetConversionTargetError
 
@@ -11,8 +11,6 @@ export const getConversionTarget = ({ href, origin }: GetConversionTargetArgs): 
     if (url.protocol === 'mailto:' && url.pathname === 'contato@hodle.com.br') return { success: true, destination: 'sales', url }
 
     if (url.protocol !== 'https:' && url.origin !== origin) return { success: false, error: 'Unsupported protocol' }
-
-    if (url.hostname === 'app-sandbox.hodle.com.br') return { success: true, destination: 'sandbox', url }
 
     if (url.hostname === 'app.hodle.com.br') return { success: true, destination: 'app', url }
 
