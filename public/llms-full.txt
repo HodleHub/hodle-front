@@ -130,7 +130,7 @@ Send `Accept: text/markdown` to any URL below and the response comes back as `te
 - https://hodle.com.br/desenvolvedores — OpenAPI, auth, webhooks, operation list
 - https://hodle.com.br/usd — send dollars to US bank accounts using Pix, with ACH/wire requirements and USD API availability
 - https://hodle.com.br/precos — the official fee tables
-- https://hodle.com.br/faq — 14 answered questions
+- https://hodle.com.br/faq — 13 answered questions
 - https://hodle.com.br/glossario — glossary of payment and crypto terms
 - https://hodle.com.br/pix — Pix products for businesses and their availability conditions
 - https://hodle.com.br/api-pix — integrating Pix operations with Hodle APIs

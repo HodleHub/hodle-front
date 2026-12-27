@@ -17,8 +17,8 @@ export const contaDigitalPj: TopicPage = {
   "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
-  "kicker": "DISPONÍVEL SÓ EM PRODUÇÃO",
-  "subhead": "Conta digital PJ nominal é uma conta no CNPJ da empresa, aberta na instituição parceira com acompanhamento pela plataforma da Hodle. A abertura depende de aprovação e KYB. Disponível só em produção.",
+  "kicker": "CONTA PARA EMPRESAS",
+  "subhead": "Conta digital PJ nominal é uma conta no CNPJ da empresa, aberta na instituição parceira com acompanhamento pela plataforma da Hodle. A abertura depende de aprovação e KYB.",
   "heroIcons": [
     {
       "src": "/pix.svg",

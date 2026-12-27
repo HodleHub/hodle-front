@@ -42,8 +42,9 @@ Code é real: quem pagar envia um Pix de verdade e compra USDC para o endereço
 informado. Se você só quer ver a resposta da API, não pague e deixe a cobrança expirar.
 
 Use o endereço de uma carteira Hodle da sua conta. O primeiro depósito para uma
-carteira externa exige o campo `walletDeclaration`, que este exemplo não envia; veja o
-[contrato de depósito](https://docs.hodle.com.br/docs/deposit-asset).
+carteira externa, ou para uma carteira Hodle de titular cadastrado fora do Brasil,
+exige o campo `walletDeclaration`, que este exemplo não envia; veja as
+[regras de declaração da carteira](https://docs.hodle.com.br/docs/wallet-declaration).
 
 ## 2. Baixe o cliente e crie uma cobrança
 
@@ -134,7 +135,7 @@ helper sem adaptá-lo para esse escopo.
 | `COMPLETED` | A entrega terminou; registre o comprovante disponível. |
 | `FAILED` | Investigue a falha de entrega; não presuma que o estorno aconteceu. |
 | `REFUNDED` | Reconcilie o estorno confirmado com o pedido. |
-| `EXPIRED` | A cobrança expirou. |
+| `EXPIRED` | A cobrança expirou sem pagamento. Se um Pix ainda chegar depois, ele é aceito e o ativo é entregue; continue tratando os avisos desse depósito. |
 
 O estado só avança depois que alguém paga o QR Code. Sem pagamento, a cobrança
 expira e nenhum valor é movimentado.
@@ -142,9 +143,9 @@ expira e nenhum valor é movimentado.
 ## 4. Trate o resultado incerto sem criar uma segunda compra
 
 Uma conexão pode cair depois de a API aceitar o pedido. Nessa situação, consulte
-o `externalId` original antes de criar outro depósito. A documentação também prevê
-conflito `409` para identificador já existente. Trate-o como motivo para recuperar
-o pedido, não para escolher outro identificador e repetir a cobrança.
+o `externalId` original antes de criar outro depósito. Repetir a criação com o mesmo
+`externalId` devolve o depósito original, sem criar outra cobrança. Um `409` significa
+que o identificador já pertence a outra conta: use outro valor.
 
 Se a consulta retornar `404`, confirme a chave e a eventual subconta. Um
 `404` isolado não prova que uma requisição ainda em processamento nunca será

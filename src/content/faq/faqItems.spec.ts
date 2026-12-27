@@ -1,5 +1,13 @@
+import fs from 'fs'
+import path from 'path'
 import { expect, it } from 'vitest'
 import { faqItems } from './faqItems'
+
+it.each(['llms.txt', 'llms-full.txt'])('advertises the real number of questions in %s', (file) => {
+  const text = fs.readFileSync(path.join(process.cwd(), 'public', file), 'utf8')
+
+  expect(text).toContain(`https://hodle.com.br/faq — ${faqItems.length} answered questions`)
+})
 
 it('keeps every question unique', () => {
   const questions = faqItems.map((item) => item.question)
