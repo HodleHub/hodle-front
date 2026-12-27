@@ -1,6 +1,6 @@
 import type { TopicPage } from '../../types/topic'
 import { platformFacts } from '../platformFacts'
-import { sandboxQuote } from '../sandboxQuote'
+import { quoteExample } from '../quoteExample'
 
 export const apiPixStablecoin: TopicPage = {
   slug: 'api-pix-stablecoin',
@@ -9,10 +9,10 @@ export const apiPixStablecoin: TopicPage = {
     'pt-BR': '/api-pix-stablecoin',
     en: '/en/pix-stablecoin-api',
   },
-  title: 'API Pix stablecoin: on-ramp, off-ramp e sandbox',
+  title: 'API Pix stablecoin: on-ramp, off-ramp e wallets',
   h1: 'API Pix stablecoin para integrar ao seu produto',
   description:
-    'Integre Pix, USDT e USDC por API REST. Veja on-ramp, off-ramp, custódia, taxas publicadas, KYC/KYB, webhooks e um exemplo de sandbox.',
+    'Integre Pix, USDT e USDC por API REST. Veja on-ramp, off-ramp, custódia, taxas publicadas, KYC/KYB, webhooks e um exemplo de cotação.',
   keywords: [
     'api pix stablecoin',
     'api pix cripto',
@@ -21,7 +21,7 @@ export const apiPixStablecoin: TopicPage = {
     'webhook pix cripto',
   ],
   primaryKeyword: 'api pix stablecoin',
-  updatedAt: '2026-10-04T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   kicker: 'DESENVOLVEDORES',
@@ -46,14 +46,14 @@ export const apiPixStablecoin: TopicPage = {
     },
   ],
   ctaSubhead:
-    'Crie uma conta no ambiente de teste, gere sua chave e valide a integração antes de solicitar produção.',
+    'Leia a documentação, confira os requisitos do seu fluxo e fale com o time para habilitar sua conta.',
   ctaPrimary: {
-    label: 'Começar no sandbox',
-    href: 'https://app-sandbox.hodle.com.br',
-  },
-  ctaSecondary: {
     label: 'Ver a documentação',
     href: 'https://docs.hodle.com.br',
+  },
+  ctaSecondary: {
+    label: 'Falar com vendas',
+    href: 'https://api.whatsapp.com/send?phone=5511960000445',
   },
   sections: [
     {
@@ -107,7 +107,7 @@ export const apiPixStablecoin: TopicPage = {
           ],
           [
             'Lightning para Pix',
-            'POST /api/lightning/invoice emite uma invoice. Em produção, o pagamento dispara o fluxo de Pix; a invoice do sandbox não é pagável.',
+            'POST /api/lightning/invoice emite uma invoice. O pagamento dispara o fluxo de Pix.',
           ],
         ],
       },
@@ -132,10 +132,10 @@ export const apiPixStablecoin: TopicPage = {
     {
       id: 'integracao',
       kind: 'STEPS',
-      heading: 'Da chave de teste à primeira operação',
-      body: 'Comece por uma cotação no sandbox e valide também rejeições, estados pendentes e conciliação. As rotas suportadas mantêm o mesmo caminho em produção; credenciais, dados e permissões são separados.',
+      heading: 'Da chave de API à primeira operação',
+      body: 'Comece por uma cotação, que não movimenta dinheiro, e trate também rejeições, estados pendentes e conciliação antes de abrir para seus clientes.',
       bullets: [
-        'Cadastre-se em app-sandbox.hodle.com.br e crie uma chave de sandbox. Use o host sandbox-api.hodle.com.br e mantenha a chave apenas no seu backend.',
+        'Obtenha uma chave de API da Hodle. Use o host api.hodle.com.br e mantenha a chave apenas no seu backend.',
         'Autentique com Authorization: Bearer SUA_API_KEY. X-API-Key também é aceito. Não coloque a chave em URL, código de frontend ou logs.',
         'Faça POST /api/quote para obter uma cotação indicativa. A cotação não executa pagamento nem reserva câmbio.',
         'Para payouts, consulte POST /api/wallet/keys e use os dados da carteira selecionada conforme a documentação. Guarde o material protegido por carteira e respeite o PIN e o escopo da subconta.',
@@ -148,8 +148,8 @@ export const apiPixStablecoin: TopicPage = {
       image: null,
       links: [
         {
-          label: 'Passo a passo do sandbox',
-          href: 'https://docs.hodle.com.br/docs/sandbox',
+          label: 'Guia de integração',
+          href: 'https://docs.hodle.com.br/docs/integration-guide',
         },
         {
           label: 'Chaves e seleção de carteira',
@@ -164,12 +164,12 @@ export const apiPixStablecoin: TopicPage = {
     {
       id: 'exemplo',
       kind: 'CODE',
-      heading: 'Exemplo real do contrato da API: cotação no sandbox',
-      body: 'Substitua a variável por sua chave de teste no backend. Este exemplo consulta o preço de R$ 100 em USDC via Base; não movimenta dinheiro. Os valores do sandbox são de teste e não devem ser usados como preço de produção.',
+      heading: 'Exemplo real do contrato da API: cotação',
+      body: 'Substitua a variável por sua chave de API no backend. Este exemplo consulta o preço de R$ 100 em USDC via Base; não movimenta dinheiro nem trava o câmbio.',
       bullets: [],
       icons: [],
       comparison: null,
-      code: sandboxQuote,
+      code: quoteExample,
       image: null,
       links: [
         {
@@ -281,11 +281,6 @@ export const apiPixStablecoin: TopicPage = {
       question: 'O preço da API é somente sob consulta?',
       answer:
         'Não. A página /precos publica uma tabela comercial por volume, aplicável às operações abrangidas pela proposta ou contrato. Ela não define automaticamente o preço de todos os endpoints: payout e Lightning têm regras específicas. Confira a documentação do fluxo e a taxa da cotação da sua conta antes de confirmar.',
-    },
-    {
-      question: 'O sandbox faz Pix real?',
-      answer:
-        'Não. O sandbox usa operações de teste em Base Sepolia nos fluxos suportados e simula a etapa Pix. É necessário cadastro separado e chave de sandbox. A aprovação de produção e a disponibilidade de cada módulo são independentes.',
     },
     {
       question: 'Todas as redes da plataforma funcionam em todos os endpoints?',

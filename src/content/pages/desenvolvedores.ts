@@ -13,8 +13,8 @@ export const desenvolvedores: InfoPage = {
   title: 'API Hodle para desenvolvedores',
   h1: 'API Hodle para desenvolvedores',
   description:
-    'Documentação pública da API Hodle: guias Pix e stablecoins, Lightning para Pix, carteiras, servidor MCP, OpenAPI, autenticação, webhooks e sandbox.',
-  updatedAt: '2026-10-04T00:00:00-03:00',
+    'Documentação pública da API Hodle: guias Pix e stablecoins, Lightning para Pix, carteiras, servidor MCP, OpenAPI, autenticação e webhooks.',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   intro: [
     'A API Hodle é uma API REST para mover dinheiro entre o real e o dólar digital: pagar Pix a partir de saldo em stablecoin, emitir invoice Lightning que liquida em Pix, rodar on-ramp e off-ramp, ler carteiras auto-custodiais e enviar KYC de usuário final. Autenticação é por API key no header, respostas são JSON e cada mudança de estado chega por webhook assinado.',
     'Esta página é o índice estável dos recursos de desenvolvimento da Hodle. Os endereços abaixo não mudam: se você é um agente ou um script procurando a especificação da API Hodle, comece por /openapi.json e por /.well-known/api-catalog.',
@@ -113,12 +113,6 @@ export const desenvolvedores: InfoPage = {
           href: 'https://docs.hodle.com.br/docs/webhooks',
           description:
             'Catálogo de eventos, formato do payload e verificação da assinatura HMAC.',
-        },
-        {
-          label: 'Sandbox',
-          href: 'https://docs.hodle.com.br/docs/sandbox',
-          description:
-            'Ambiente em sandbox-api.hodle.com.br com tokens de teste na Base Sepolia e nenhum dinheiro real.',
         },
         {
           label: 'llms.txt',
@@ -225,14 +219,9 @@ export const desenvolvedores: InfoPage = {
       ...emptySection,
       id: 'ambientes',
       kind: 'ROWS',
-      heading: 'Ambientes',
+      heading: 'Endereço e formato',
       rows: [
         { label: 'Produção', value: 'https://api.hodle.com.br' },
-        {
-          label: 'Sandbox',
-          value:
-            'https://sandbox-api.hodle.com.br — tokens de teste na Base Sepolia, sem dinheiro real',
-        },
         {
           label: 'Autenticação',
           value: 'Authorization: Bearer SUA_API_KEY; o header X-API-Key também é aceito',
@@ -253,7 +242,7 @@ export const desenvolvedores: InfoPage = {
       kind: 'LINKS',
       heading: 'MCP, skill e API REST para agentes de IA',
       body: [
-        'A Hodle documenta o servidor MCP @hodle/mcp para clientes locais compatíveis com stdio. Ele usa sandbox e modo de leitura por padrão; operações de escrita exigem habilitação explícita e os requisitos de autorização de cada fluxo. Confira a configuração antes de permitir que um agente inicie pagamentos.',
+        'A Hodle documenta o servidor MCP @hodle/mcp para clientes locais compatíveis com stdio. Ele chama a API de produção e registra só ferramentas de leitura por padrão; operações de escrita exigem habilitação explícita e os requisitos de autorização de cada fluxo. Confira a configuração antes de permitir que um agente inicie pagamentos.',
         'Na verificação de 4 de outubro de 2026, o pacote @hodle/mcp não estava disponível no registro público do npm. Confirme o acesso ao pacote com a equipe antes de seguir a instalação descrita na documentação; a integração REST permanece documentada separadamente.',
         'O MCP local não é um conector remoto pronto para instalar no ChatGPT web ou no Claude web. Um agente também pode integrar diretamente pela API REST ou consultar o guia da skill. O repositório indicado para instalar a skill também não estava acessível publicamente nessa verificação; confirme o acesso com a equipe.',
         'O site responde em markdown para quem pede. Envie Accept: text/markdown em qualquer página listada em /llms.txt e a resposta volta como text/markdown no mesmo endereço canônico. Um tipo que não sabemos servir recebe 406.',
@@ -281,9 +270,9 @@ export const desenvolvedores: InfoPage = {
   ],
   cta: {
     heading: 'Começar a integrar',
-    body: 'Faça o cadastro separado no ambiente de sandbox, crie sua chave e rode primeiro uma cotação. Base Sepolia usa tokens de teste; Pix é simulado. Produção exige verificação e habilitação.',
+    body: 'Leia o guia de integração e, com sua chave de API, rode primeiro uma cotação: ela não executa pagamento. Produção exige verificação e habilitação.',
     links: [
-      { label: 'Criar conta de sandbox', href: 'https://app-sandbox.hodle.com.br', description: 'Cadastro separado, sem dinheiro real.' },
+      { label: 'Guia de integração', href: 'https://docs.hodle.com.br/docs/integration-guide', description: 'O caminho da primeira chamada até a operação.' },
       { label: 'Infraestrutura para neobank', href: '/neobank', description: 'Módulos, responsabilidades e requisitos de operação.' },
       { label: 'Preços e taxas', href: '/precos', description: 'Taxas públicas e condições por volume.' },
       {

@@ -4,17 +4,16 @@ export const apiPix: TopicPage = {
   "slug": "api-pix",
   "title": "API Pix: integração, QR Code e webhooks",
   "h1": "API Pix para conectar seu produto à Hodle",
-  "description": "Integre a API Pix da Hodle para gerar cobranças, pagar com stablecoins e conciliar por webhooks. Consulte documentação, sandbox e requisitos da sua conta.",
+  "description": "Integre a API Pix da Hodle para gerar cobranças, pagar com stablecoins e conciliar por webhooks. Consulte a documentação e os requisitos da sua conta.",
   "keywords": [
     "API Pix",
     "integração Pix",
     "API de pagamentos",
     "webhook Pix",
-    "API Pix sandbox",
     "QR Code dinâmico"
   ],
   "primaryKeyword": "API Pix",
-  "updatedAt": "2026-09-22T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
   "kicker": "DESENVOLVEDORES",
@@ -65,7 +64,7 @@ export const apiPix: TopicPage = {
       "heading": "Como integrar Pix ao seu sistema",
       "body": "A integração começa no backend da sua empresa. Mantenha as credenciais fora do navegador e use a documentação da operação escolhida para definir os campos e tratar falhas.",
       "bullets": [
-        "Obtenha uma chave da API no ambiente adequado e autentique com Authorization: Bearer.",
+        "Obtenha uma chave da API e autentique com Authorization: Bearer.",
         "Conclua a verificação cadastral aplicável ao titular e às subcontas.",
         "Teste o depósito ou o payout com os ativos e destinos permitidos para sua conta.",
         "Persista o identificador retornado, acompanhe o estado e reconcilie a operação."
@@ -80,17 +79,6 @@ export const apiPix: TopicPage = {
       "kind": "PROSE",
       "heading": "Webhook Pix para confirmação e conciliação",
       "body": "Webhooks comunicam eventos como conclusão ou falha de depósito e pagamento. Verifique a assinatura e o timestamp antes de atualizar seu pedido. Consulte o recurso e o extrato para recuperar o estado quando necessário.\n\nA criação de um QR Code não confirma o recebimento. Uma resposta de criação de payout também não garante que o Pix já foi entregue. Modele os estados de processamento e falha para evitar baixa prematura ou pagamentos duplicados.",
-      "bullets": [],
-      "icons": [],
-      "comparison": null,
-      "code": null,
-      "image": null
-    },
-    {
-      "id": "sandbox",
-      "kind": "PROSE",
-      "heading": "Sandbox da API Pix: teste antes da produção",
-      "body": "O sandbox usa um host e uma chave próprios, sem dinheiro real. Nos fluxos cobertos, o Pix é simulado e a etapa on-chain ocorre na Base Sepolia com token de teste. O QR Code de teste não deve ser pago no aplicativo do banco.\n\nA cobertura é específica por operação. Conta nominal PJ está disponível só em produção; outros recursos dependem do parceiro e da rede. Confira a tabela de cobertura da documentação antes de montar seu teste.",
       "bullets": [],
       "icons": [],
       "comparison": null,
@@ -113,11 +101,7 @@ export const apiPix: TopicPage = {
   "faq": [
     {
       "question": "Como integrar uma API Pix?",
-      "answer": "Escolha o fluxo, obtenha a chave do ambiente, implemente a chamada no backend e acompanhe o status. Na Hodle, comece pelo guia de integração e teste os casos cobertos no sandbox antes da produção."
-    },
-    {
-      "question": "A API Pix da Hodle tem sandbox?",
-      "answer": "Sim, para os fluxos cobertos na documentação. Ele usa Pix simulado e ativos de teste na Base Sepolia. Conta nominal PJ não tem equivalente em sandbox."
+      "answer": "Escolha o fluxo, obtenha sua chave de API, implemente a chamada no backend e acompanhe o status. Na Hodle, comece pelo guia de integração e trate rejeições e estados pendentes antes de abrir para seus clientes."
     },
     {
       "question": "Como confirmar um pagamento Pix por webhook?",
@@ -144,10 +128,6 @@ export const apiPix: TopicPage = {
     {
       "label": "Conciliação e webhooks",
       "href": "/conciliacao-pix"
-    },
-    {
-      "label": "Documentação do sandbox",
-      "href": "https://docs.hodle.com.br/docs/sandbox"
     },
     {
       "label": "Guia de integração",

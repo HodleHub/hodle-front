@@ -2,7 +2,7 @@
 title: 'Qual o melhor gateway Pix? Como escolher API e BaaS'
 description: 'Escolha API Pix e BaaS conforme seu fluxo: checkout, reais ou stablecoin e conciliação. Compare requisitos e custos com fontes oficiais da Hodle.'
 date: '2026-09-22'
-updatedAt: '2026-09-29'
+updatedAt: '2026-12-26'
 category: 'mercado'
 author: 'Hodle'
 authorRole: 'Equipe Hodle'
@@ -19,7 +19,7 @@ faq:
   - question: 'Todas as APIs Pix liquidam em USDT ou USDC?'
     answer: 'Não se deve presumir isso. As fontes consultadas documentam operações com stablecoins na Woovi e na Hodle, com contratos diferentes. A presença de uma API Pix em outro fornecedor, por si só, não comprova conversão nem entrega on-chain.'
   - question: 'Sandbox garante acesso ao mesmo produto em produção?'
-    answer: 'Não. Credenciais, cadastro, aprovação comercial, permissões e recursos disponíveis podem ser diferentes. Na Hodle, o Pix é simulado nos fluxos suportados e contas nominais não têm equivalente no sandbox. A iugu também documenta a criação de subcontas apenas em produção.'
+    answer: 'Não. Credenciais, cadastro, aprovação comercial, permissões e recursos disponíveis podem ser diferentes. A Hodle não oferece hoje um ambiente de teste público. A iugu documenta a criação de subcontas apenas em produção.'
 ---
 
 **O melhor gateway Pix é o que atende ao percurso do seu pagamento, com custos e
@@ -191,9 +191,9 @@ financeiros e o fluxo regulado de fundos são conduzidos por parceiros. Uma cont
 nominal de parceiro não se confunde com uma carteira on-chain. Fonte:
 [termos da Hodle](/termos).
 
-- **Testes:** o [sandbox](https://docs.hodle.com.br/docs/sandbox) usa Pix simulado
-  e Base Sepolia nos fluxos suportados. Conta nominal e recebimento por chave Pix
-  estática para USDC são recursos de produção; não presuma paridade de todo o catálogo.
+- **Testes:** não há ambiente de teste público hoje. A documentação descreve cada
+  contrato, e a [cotação](https://docs.hodle.com.br/docs/quote) consulta preço sem
+  executar pagamento.
 - **Requisitos:** conta aprovada, KYC/KYB aplicável, permissões por operação e
   habilitação para pagadores ou beneficiários terceiros quando necessária.
 - **Custos:** consulte a [tabela comercial](/precos) e a cotação efetiva do fluxo.

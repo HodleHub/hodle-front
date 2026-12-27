@@ -16,7 +16,7 @@ export const integrationPaths: { href: string; title: string; description: strin
   },
   {
     href: '/desenvolvedores',
-    title: 'Testar a API no sandbox',
+    title: 'Conhecer a API',
     description: 'Documentação, autenticação e primeiro fluxo.',
   },
 ]

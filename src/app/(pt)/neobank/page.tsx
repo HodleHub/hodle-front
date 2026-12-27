@@ -973,13 +973,13 @@ export default function NeobankPage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-gray-500">
               REST, webhooks assinados e operações tipadas para transformar contas e saldos em
-              produto. Comece no sandbox, valide o fluxo e escale com a mesma interface.
+              produto. Comece pela documentação, valide o fluxo com o time e escale.
             </p>
             <div className="mt-7 space-y-3">
               {[
                 'API REST documentada',
                 'Webhooks assinados em tempo real',
-                'Sandbox para testar sem dinheiro real',
+                'Exemplos de requisição por endpoint',
                 'Autenticação por API key',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 text-sm text-gray-600">
@@ -1085,7 +1085,7 @@ export default function NeobankPage() {
                 >
                   documentação
                 </Link>{' '}
-                é aberta. O sandbox exige cadastro separado e chave de teste.
+                é aberta.
               </p>
             </AnimatedSection>
 

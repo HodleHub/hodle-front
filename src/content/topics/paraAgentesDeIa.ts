@@ -15,13 +15,13 @@ export const paraAgentesDeIa: TopicPage = {
     'automatizar pagamento com IA',
     'agente autônomo stablecoin',
   ],
-  updatedAt: '2026-10-04T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   ogImage: '/og-image-v2.png',
   kicker: 'AGENTES DE IA',
   subhead:
-    'Integre pela API REST e conheça o servidor local @hodle/mcp descrito na documentação. Comece no sandbox com consultas e defina permissões e aprovações antes de habilitar pagamentos.',
+    'Integre pela API REST e conheça o servidor local @hodle/mcp descrito na documentação. Comece por consultas e defina permissões e aprovações antes de habilitar pagamentos.',
   heroIcons: [
     { src: '/pix.svg', label: 'Pix' },
     { src: '/usdt.svg', label: 'USDT' },
@@ -45,17 +45,16 @@ export const paraAgentesDeIa: TopicPage = {
       id: 'o-que-muda',
       kind: 'PROSE',
       heading: 'REST, MCP e skill: três formas de integrar',
-      body: 'A API REST expõe as operações de pagamento e consulta. A documentação descreve @hodle/mcp como um servidor local via stdio, com ferramentas para Claude Code, Cursor, Codex e Hermes. A skill hodle-api reúne instruções sobre fluxos, KYC e webhooks. Na revisão de 04/10/2026, @hodle/mcp não foi localizado no registro público npm; confirme com a equipe o acesso ao pacote antes de instalar. O repositório indicado para instalar a skill também não estava acessível publicamente nessa revisão; consulte o guia e confirme o acesso.\n\nNa configuração documentada, o MCP usa sandbox por padrão e registra apenas ferramentas de consulta até que HODLE_MCP_ALLOW_WRITES=true seja configurado. Cada chamada de escrita também exige confirm: true. Esse campo é preenchido pelo agente; a aprovação humana depende do controle de ferramentas do cliente MCP.',
+      body: 'A API REST expõe as operações de pagamento e consulta. A documentação descreve @hodle/mcp como um servidor local via stdio, com ferramentas para Claude Code, Cursor, Codex e Hermes. A skill hodle-api reúne instruções sobre fluxos, KYC e webhooks. Na revisão de 04/10/2026, @hodle/mcp não foi localizado no registro público npm; confirme com a equipe o acesso ao pacote antes de instalar. O repositório indicado para instalar a skill também não estava acessível publicamente nessa revisão; consulte o guia e confirme o acesso.\n\nNa configuração documentada, o MCP chama a API de produção e registra apenas ferramentas de consulta até que HODLE_MCP_ALLOW_WRITES=true seja configurado. Cada chamada de escrita também exige confirm: true. Esse campo é preenchido pelo agente; a aprovação humana depende do controle de ferramentas do cliente MCP.',
       bullets: [
-        'HODLE_API_KEY autentica o servidor MCP; HODLE_API_URL seleciona o ambiente.',
+        'HODLE_API_KEY autentica o servidor MCP; HODLE_API_URL define o endereço da API, que por padrão é o de produção.',
         'PIN e chave protegida são lidos de variáveis de ambiente, fora dos argumentos enviados pelo modelo.',
-        'Mantenha a aprovação do cliente MCP para ferramentas de escrita. Agentes sem supervisão devem permanecer no sandbox com escrita desabilitada.',
+        'Mantenha a aprovação do cliente MCP para ferramentas de escrita. Agentes sem supervisão devem permanecer com a escrita desabilitada.',
         'O MCP documentado é local via stdio; a integração REST continua disponível sem MCP.',
       ],
       links: [
         { label: 'Configuração e controles documentados do MCP', href: 'https://docs.hodle.com.br/docs/ai/mcp' },
         { label: 'Guia da skill hodle-api', href: 'https://docs.hodle.com.br/docs/ai/skills' },
-        { label: 'Testar no sandbox', href: 'https://docs.hodle.com.br/docs/sandbox' },
       ],
       icons: [],
       comparison: null,
@@ -131,7 +130,7 @@ export const paraAgentesDeIa: TopicPage = {
       body: 'Wallet Transfer envia o token na rede escolhida. Wallet Payout converte o saldo elegível para pagar o destinatário em reais via Pix. A disponibilidade de uma rede em um desses endpoints não implica suporte no outro.',
       bullets: [
         'Transfer: Polygon — USDT, USDC e BRLA; Base — USDC e BRLA; Solana — USDT, USDC e BRS; BNB Chain — USDT BEP20.',
-        'Transfer em BNB Chain depende de disponibilidade na conta, tem mínimo de 1 USDT e não está disponível no sandbox. Para BRS em Solana, confirme o acesso às operações desse ativo pela API.',
+        'Transfer em BNB Chain depende de disponibilidade na conta, com mínimo de 1 USDT. Para BRS em Solana, confirme o acesso às operações desse ativo pela API.',
         'Payout: Polygon — USDT, USDC e BRLA; Base — USDC e BRLA; Tron — USDT; Solana — USDT, USDC e BRS. O acesso ao payout deve estar disponível na conta; confirme também a disponibilidade de Tron e BRS.',
         'No payout, a seleção do ativo considera as regras e o saldo disponível; consulte a ordem de preferência e os fallbacks na documentação.',
         'Lightning → Pix usa /api/lightning/invoice, em um fluxo separado do payout de stablecoins.',
@@ -175,7 +174,7 @@ export const paraAgentesDeIa: TopicPage = {
     {
       question: 'A Hodle tem servidor MCP? Preciso dele para integrar?',
       answer:
-        'A Hodle documenta @hodle/mcp como um servidor local via stdio para Claude Code, Cursor, Codex e Hermes, com sandbox e consultas por padrão. O pacote não foi localizado no npm público na revisão de 04/10/2026; confirme o acesso com a equipe. O guia está em /docs/ai/mcp. O MCP é opcional: a integração REST pode ser feita diretamente.',
+        'A Hodle documenta @hodle/mcp como um servidor local via stdio para Claude Code, Cursor, Codex e Hermes, só com consultas por padrão. O pacote não foi localizado no npm público na revisão de 04/10/2026; confirme o acesso com a equipe. O guia está em /docs/ai/mcp. O MCP é opcional: a integração REST pode ser feita diretamente.',
     },
     {
       question: 'Quais operações o agente consegue fazer?',

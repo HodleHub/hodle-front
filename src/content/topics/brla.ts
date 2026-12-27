@@ -16,7 +16,7 @@ export const brla: TopicPage = {
     "BRS e BRLA"
   ],
   "primaryKeyword": "comprar BRLA com Pix",
-  "updatedAt": "2026-09-29T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00-03:00",
   "changeFrequency": "monthly",
   "priority": 0.8,
   "kicker": "BRLA NA HODLE",
@@ -193,10 +193,6 @@ export const brla: TopicPage = {
           "href": "https://docs.hodle.com.br/docs/assets"
         },
         {
-          "label": "Sandbox: escopo dos testes",
-          "href": "https://docs.hodle.com.br/docs/sandbox"
-        },
-        {
           "label": "Documentação para integrar Pix",
           "href": "/api-pix"
         }
@@ -209,7 +205,6 @@ export const brla: TopicPage = {
       "body": "Confira preços e condições na Hodle e as informações de emissão e reservas na Avenia. Ter BRLA na carteira não significa contratar um produto de rendimento na Hodle. Aplicações em protocolos de terceiros têm condições próprias.",
       "bullets": [
         "As redes e operações disponíveis dependem da conta e de sua habilitação.",
-        "O sandbox usa ativos de teste; ele não representa uma compra de BRLA real.",
         "Conteúdo revisado em 29 de setembro de 2026."
       ],
       "icons": [],

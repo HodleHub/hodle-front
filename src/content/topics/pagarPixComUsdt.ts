@@ -17,7 +17,7 @@ export const pagarPixComUsdt: TopicPage = {
     'pagar pix com dólar digital',
   ],
   primaryKeyword: 'pagar pix com usdt',
-  updatedAt: '2026-10-04T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   kicker: 'PAGAMENTOS',
@@ -149,7 +149,7 @@ export const pagarPixComUsdt: TopicPage = {
       "id": "requisitos",
       "kind": "PROSE",
       "heading": "O que precisa estar habilitado antes de pagar",
-      "body": "A conta deve ter verificação cadastral, acesso ao payout e limites compatíveis. Pagar para CPF/CNPJ diferente do titular exige permissão de operações de terceiros. Uma chave de API válida não libera esse uso automaticamente. No sandbox, os fluxos suportados usam Base Sepolia e o Pix é simulado.",
+      "body": "A conta deve ter verificação cadastral, acesso ao payout e limites compatíveis. Pagar para CPF/CNPJ diferente do titular exige permissão de operações de terceiros. Uma chave de API válida não libera esse uso automaticamente.",
       "bullets": [
         "Confirme o beneficiário antes da autorização do usuário.",
         "Pagamento pendente ou timeout exige consulta da operação existente, antes de qualquer novo envio.",

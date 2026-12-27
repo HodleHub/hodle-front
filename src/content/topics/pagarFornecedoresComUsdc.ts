@@ -13,7 +13,7 @@ export const pagarFornecedoresComUsdc: TopicPage = {
     'pagamento fornecedor stablecoin',
   ],
   primaryKeyword: 'pagar fornecedores pix usdc',
-  updatedAt: '2026-09-19T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   kicker: 'CONTAS A PAGAR',
@@ -69,10 +69,6 @@ export const pagarFornecedoresComUsdc: TopicPage = {
           [
             'Saldo e preço',
             'Saldo suficiente para o pagamento e a taxa. Confirme o ativo efetivamente debitado: alguns fluxos podem priorizar saldo em real tokenizado antes de usar USDC.',
-          ],
-          [
-            'Teste',
-            'O sandbox simula o Pix e usa Base Sepolia nos fluxos suportados. Ele não comprova liquidação bancária nem habilitação de produção.',
           ],
         ],
       },

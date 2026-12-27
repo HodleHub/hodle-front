@@ -8,7 +8,7 @@ import { getArticleMarkdown } from './getArticleMarkdown'
 import type { ArticleMeta } from '../types/article'
 
 it.each([
-  { slug: 'comparar-api-pix-baas', publishedAt: '2026-09-22', updatedAt: '2026-09-29' },
+  { slug: 'comparar-api-pix-baas', publishedAt: '2026-09-22', updatedAt: '2026-12-26' },
   { slug: 'psav-regulacao-banco-central', publishedAt: '2026-09-01', updatedAt: '2026-10-03' },
 ])('keeps $slug original publication date while advertising its revision to crawlers', ({ slug, publishedAt, updatedAt }): void => {
   Object.assign(globalThis, { React })
@@ -27,7 +27,7 @@ it.each([
   expect(html).toContain(`"datePublished":"${publishedAt}"`)
   expect(html).toContain(`"dateModified":"${updatedAt}"`)
   expect(sitemap().find((entry): boolean => entry.url === url)?.lastModified).toEqual(new Date(updatedAt))
-  expect(sitemap().find((entry): boolean => entry.url === 'https://hodle.com.br/articles')?.lastModified).toEqual(new Date('2026-11-27'))
+  expect(sitemap().find((entry): boolean => entry.url === 'https://hodle.com.br/articles')?.lastModified).toEqual(new Date('2026-12-26'))
 })
 
 it('uses the original date for articles without a revision', (): void => {

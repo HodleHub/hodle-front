@@ -2,6 +2,7 @@
 title: 'Webhook Pix: assinatura e eventos duplicados'
 description: 'Valide o HMAC dos webhooks Hodle com Node.js, preserve o corpo original e deduplique eventos de falha e estorno com uma caixa de entrada persistente.'
 date: '2026-09-22'
+updatedAt: '2026-12-26'
 category: 'engenharia'
 author: 'Equipe Hodle'
 authorRole: 'Produto e engenharia'
@@ -163,8 +164,7 @@ No repositório do site, rode:
 node --test scripts/tests/pixExamples.test.mjs
 ```
 
-Esses testes não precisam de chave real nem de evento financeiro. A cobertura do
-sandbox varia conforme o fluxo e o parceiro; não presuma que todo evento de estorno
-é emitido lá. Confirme a habilitação em produção, cadastre o endpoint e mantenha
+Esses testes não precisam de chave real nem de evento financeiro. Os eventos
+variam conforme o fluxo. Confirme a habilitação da conta, cadastre o endpoint e mantenha
 a [conciliação Pix](/conciliacao-pix) como caminho de recuperação. O próximo passo
 é [ler o extrato com paginação e reconciliar operações](/articles/conciliacao-pix-api).

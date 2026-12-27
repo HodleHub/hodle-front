@@ -194,10 +194,6 @@ export const brsCopy: Record<'pt' | 'en', BrsCopy> = {
         {
           "question": "BRS rende automaticamente na Hodle?",
           "answer": "Manter BRS na carteira não significa contratar um produto de rendimento na Hodle. Uso em um protocolo de terceiros é uma operação separada, com condições e riscos próprios; esta página descreve compra, transferência e pagamentos."
-        },
-        {
-          "question": "BRS funciona no sandbox da Hodle?",
-          "answer": "Não. BRS está disponível só em produção na Hodle, com aprovação cadastral e habilitação por conta. O sandbox não reproduz a operação real de BRS em Solana."
         }
       ]
     },
@@ -378,10 +374,6 @@ export const brsCopy: Record<'pt' | 'en', BrsCopy> = {
         {
           "question": "Does BRS earn automatically on Hodle?",
           "answer": "Holding BRS in a wallet does not mean you have subscribed to a yield product on Hodle. Using a third-party protocol is a separate operation with its own conditions and risks; this page describes purchases, transfers and payments."
-        },
-        {
-          "question": "Does BRS work in the Hodle sandbox?",
-          "answer": "No. BRS is available only in production on Hodle, after account approval and enablement. The sandbox does not reproduce a real BRS operation on Solana."
         }
       ]
     },

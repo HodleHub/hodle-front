@@ -32,7 +32,7 @@ export const ConversionAnalytics = (): null => {
         track('conversion_click', { destination: target.destination, page: current.landing, landing: acquisition.landing, source: acquisition.source, medium: acquisition.medium, campaign: acquisition.campaign, placement })
       }
 
-      if (target.destination !== 'app' && target.destination !== 'sandbox') return
+      if (target.destination !== 'app') return
 
       const attributed: ReturnType<typeof buildAppAttributionUrl> = buildAppAttributionUrl({ url: target.url, ...acquisition })
 

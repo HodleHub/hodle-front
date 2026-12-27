@@ -1,6 +1,6 @@
 import { stablecoinApiLinks } from './englishStablecoinApi'
 import type { TopicPage } from '../../types/topic'
-import { sandboxQuote } from '../sandboxQuote'
+import { quoteExample } from '../quoteExample'
 
 export const englishPixStablecoin: TopicPage = {
   slug: 'en/pix-stablecoin-api',
@@ -9,17 +9,17 @@ export const englishPixStablecoin: TopicPage = {
     'pt-BR': '/api-pix-stablecoin',
     en: '/en/pix-stablecoin-api',
   },
-  title: 'Brazil Pix stablecoin API: ramps and sandbox',
+  title: 'Brazil Pix stablecoin API: ramps and wallets',
   h1: 'Connect Brazil’s Pix to your stablecoin product',
   description:
-    'Build Pix on-ramps and off-ramps with Hodle’s REST API. Compare custody, published fees, KYC/KYB, supported flows and sandbox integration.',
+    'Build Pix on-ramps and off-ramps with Hodle’s REST API. Compare custody, published fees, KYC/KYB, supported flows and integration steps.',
   keywords: [
     'Brazil Pix stablecoin API',
     'Brazil on-ramp off-ramp',
     'stablecoin neobank Brazil',
   ],
   primaryKeyword: 'api pix stablecoin',
-  updatedAt: '2026-10-04T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   kicker: 'FOR DEVELOPERS AND PRODUCT TEAMS',
@@ -44,14 +44,14 @@ export const englishPixStablecoin: TopicPage = {
     },
   ],
   ctaSubhead:
-    'Create a separate sandbox account, issue a test key and validate your integration before applying for production access.',
+    'Read the documentation, check the requirements for your flow and talk to our team to enable your account.',
   ctaPrimary: {
-    label: 'Start in the sandbox',
-    href: 'https://app-sandbox.hodle.com.br',
-  },
-  ctaSecondary: {
     label: 'Read the API docs',
     href: 'https://docs.hodle.com.br',
+  },
+  ctaSecondary: {
+    label: 'Talk to sales',
+    href: 'https://api.whatsapp.com/send?phone=5511960000445',
   },
   sections: [
     {
@@ -82,7 +82,7 @@ export const englishPixStablecoin: TopicPage = {
           ],
           [
             'Lightning to Pix',
-            'POST /api/lightning/invoice starts the invoice flow. The sandbox invoice cannot be paid.',
+            'POST /api/lightning/invoice starts the invoice flow. Paying the invoice triggers the Pix payment.',
           ],
         ],
       },
@@ -115,11 +115,7 @@ export const englishPixStablecoin: TopicPage = {
           ],
           [
             'KYC and KYB',
-            'Production access requires the applicable individual or business verification and flow enablement. Sandbox access does not approve production access.',
-          ],
-          [
-            'Sandbox',
-            'Separate registration at app-sandbox.hodle.com.br and a test API key. Supported operations use Base Sepolia test tokens; Pix is simulated.',
+            'Production access requires the applicable individual or business verification and flow enablement.',
           ],
           [
             'Production',
@@ -137,10 +133,6 @@ export const englishPixStablecoin: TopicPage = {
         {
           label: 'Terms and responsibilities (Portuguese)',
           href: '/termos',
-        },
-        {
-          label: 'Sandbox coverage',
-          href: 'https://docs.hodle.com.br/docs/sandbox',
         },
         {
           label: 'KYC and third-party operations',
@@ -192,10 +184,10 @@ export const englishPixStablecoin: TopicPage = {
     {
       id: 'integration',
       kind: 'STEPS',
-      heading: 'From your test key to the first operation',
-      body: 'Start with a sandbox quote. Validate rejected requests, pending states and reconciliation before seeking production approval. Supported route paths remain the same; credentials, data and permissions are separate.',
+      heading: 'From your API key to the first operation',
+      body: 'Start with a quote, which moves no funds. Handle rejected requests, pending states and reconciliation before opening the flow to your customers.',
       bullets: [
-        'Create a separate sandbox account and issue a test key. Keep the key on your backend.',
+        'Get a Hodle API key and call api.hodle.com.br. Keep the key on your backend.',
         'Use Authorization: Bearer YOUR_API_KEY. X-API-Key is also accepted. Never put API keys in a URL, frontend code or logs.',
         'Call POST /api/quote for indicative pricing. It neither executes a payment nor locks a rate.',
         'For payouts, obtain the selected wallet’s protected key with POST /api/wallet/keys. Follow the documented wallet PIN and subaccount scope requirements, and cache protected key material per wallet.',
@@ -208,8 +200,8 @@ export const englishPixStablecoin: TopicPage = {
       image: null,
       links: [
         {
-          label: 'Sandbox guide',
-          href: 'https://docs.hodle.com.br/docs/sandbox',
+          label: 'Integration guide',
+          href: 'https://docs.hodle.com.br/docs/integration-guide',
         },
         {
           label: 'Wallet keys and selection',
@@ -224,12 +216,12 @@ export const englishPixStablecoin: TopicPage = {
     {
       id: 'example',
       kind: 'CODE',
-      heading: 'A documented sandbox request',
-      body: 'Set the environment variable to your sandbox key on your backend. This request quotes BRL 100 into USDC via Base without moving funds. Sandbox rates must not be used as production prices.',
+      heading: 'A documented quote request',
+      body: 'Set the environment variable to your API key on your backend. This request quotes BRL 100 into USDC via Base without moving funds or locking a rate.',
       bullets: [],
       icons: [],
       comparison: null,
-      code: { ...sandboxQuote, label: 'cURL · sandbox quote · no payment execution' },
+      code: { ...quoteExample, label: 'cURL · quote · no payment execution' },
       image: null,
       links: [
         {
@@ -299,11 +291,6 @@ export const englishPixStablecoin: TopicPage = {
         'No. The pricing page publishes a commercial volume schedule for operations covered by the proposal or contract. API payouts and Lightning have specific rules; check the flow documentation and the fee in the account’s quote before confirming. Asset conversions and cross-network transfers require confirmation of the applicable terms.',
     },
     {
-      question: 'Does the sandbox send real Pix payments?',
-      answer:
-        'No. Supported operations use test tokens on Base Sepolia and simulate the Pix leg. A separate sandbox registration and key are required. Production verification and module availability are independent.',
-    },
-    {
       question: 'Can I use every supported network for every API operation?',
       answer:
         'No. Confirm support for the exact asset, network and operation. For example, automatic static-key Pix collection delivers USDC on Base; it does not imply USDT or other-network support in that same flow.',
@@ -319,10 +306,6 @@ export const englishPixStablecoin: TopicPage = {
     {
       label: 'API documentation',
       href: 'https://docs.hodle.com.br',
-    },
-    {
-      label: 'Sandbox guide',
-      href: 'https://docs.hodle.com.br/docs/sandbox',
     },
     {
       label: 'Full pricing (Portuguese)',

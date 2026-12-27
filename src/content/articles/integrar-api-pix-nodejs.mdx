@@ -1,7 +1,8 @@
 ---
 title: 'Integrar API Pix com Node.js: cobrança e consulta'
-description: 'Crie uma cobrança Pix para USDC no sandbox da Hodle com Node.js, guarde o externalId e consulte pagamento e entrega sem repetir uma operação incerta.'
+description: 'Crie uma cobrança Pix para USDC na API da Hodle com Node.js, guarde o externalId e consulte pagamento e entrega sem repetir uma operação incerta.'
 date: '2026-09-22'
+updatedAt: '2026-12-26'
 category: 'engenharia'
 author: 'Equipe Hodle'
 authorRole: 'Produto e engenharia'
@@ -9,8 +10,8 @@ coverKicker: 'Do pedido ao estado da cobrança'
 faq:
   - question: 'O exemplo recebe Pix e mantém o saldo em reais?'
     answer: 'Não. Ele usa o endpoint de depósito da Hodle: o Pix financia a entrega de USDC na rede configurada. Para conhecer outros fluxos, consulte a página API Pix e as condições da sua conta.'
-  - question: 'O QR Code do sandbox pode ser pago no banco?'
-    answer: 'Não. O sandbox devolve um BR Code impagável. A simulação de liquidação segue o procedimento autenticado da documentação e usa ativos de teste, sem Pix real.'
+  - question: 'O QR Code deste exemplo é real?'
+    answer: 'Sim. O exemplo chama a API de produção: criar a cobrança não movimenta dinheiro, mas pagar o QR Code envia um Pix real e compra USDC para o endereço informado. Se você só quer ver a resposta da API, não pague e deixe a cobrança expirar.'
   - question: 'Devo gerar outro externalId se a requisição der timeout?'
     answer: 'Não imediatamente. O timeout não informa se a API criou o depósito. Consulte o externalId original e reconcilie o resultado antes de decidir por uma nova operação.'
 ---
@@ -25,20 +26,25 @@ ao longo do texto são os mesmos exercitados pelos testes locais do site. Os tes
 substituem a resposta HTTP; eles verificam o cliente, não movimentam dinheiro nem
 comprovam a disponibilidade da sua conta.
 
-## 1. Prepare o ambiente de teste
+## 1. Prepare a conta, a chave e o endereço
 
-Use Node.js 20 ou superior, uma chave `hodle_test_` e um endereço EVM de uma carteira
-de teste sob seu controle. Crie a chave de sandbox no painel e mantenha-a no servidor.
+Use Node.js 20 ou superior, uma chave de API da Hodle e o endereço EVM de uma carteira
+sob seu controle. Mantenha a chave no servidor.
 Não coloque a credencial em um componente React, aplicativo distribuído ou repositório.
 
-O host de teste é `https://sandbox-api.hodle.com.br`. Os exemplos dos endpoints
-usam `Authorization: Bearer` para autenticação. O host, o tipo de chave e a conta
-precisam pertencer ao mesmo ambiente.
+O host é `https://api.hodle.com.br` e os exemplos usam `Authorization: Bearer`. A
+chamada exige verificação cadastral aprovada e o ativo e a operação habilitados na
+conta. As regras da chave, incluindo os IPs autorizados, estão no
+[guia de autenticação](https://docs.hodle.com.br/docs/authentication).
 
-No sandbox, o Pix de entrada é simulado e o BR Code não pode ser pago em um banco.
-A entrega usa tokens de teste em Base Sepolia. Produção exige uma chave de produção,
-verificação cadastral aprovada e o ativo e a operação habilitados na conta.
-Consulte as condições atuais no [guia de sandbox](https://docs.hodle.com.br/docs/sandbox).
+**Este exemplo roda em produção.** Criar a cobrança não movimenta dinheiro, mas o QR
+Code é real: quem pagar envia um Pix de verdade e compra USDC para o endereço
+informado. Se você só quer ver a resposta da API, não pague e deixe a cobrança expirar.
+
+Use o endereço de uma carteira Hodle da sua conta. O primeiro depósito para uma
+carteira externa, ou para uma carteira Hodle de titular cadastrado fora do Brasil,
+exige o campo `walletDeclaration`, que este exemplo não envia; veja as
+[regras de declaração da carteira](https://docs.hodle.com.br/docs/wallet-declaration).
 
 ## 2. Baixe o cliente e crie uma cobrança
 
@@ -49,7 +55,7 @@ Salve os três arquivos na mesma pasta:
 - [getPixDeposit.mjs](/examples/pix/getPixDeposit.mjs): leitura do depósito pelo identificador original.
 
 Defina `HODLE_API_KEY` no gerenciador de segredos ou no ambiente do processo. Defina
-`HODLE_TEST_ADDRESS` com seu endereço de teste e `ORDER_ID` com um identificador
+`HODLE_WALLET_ADDRESS` com o endereço da carteira e `ORDER_ID` com um identificador
 persistido para esse pedido. O mesmo pedido deve continuar com o mesmo identificador
 durante a investigação de uma falha.
 
@@ -59,15 +65,15 @@ Crie `create.mjs`:
 import { createPixDeposit } from './createPixDeposit.mjs'
 
 const apiKey = process.env.HODLE_API_KEY
-const address = process.env.HODLE_TEST_ADDRESS
+const address = process.env.HODLE_WALLET_ADDRESS
 const externalId = process.env.ORDER_ID
 
-if (!apiKey?.startsWith('hodle_test_') || !address || !externalId) {
-  throw new Error('Configure HODLE_API_KEY, HODLE_TEST_ADDRESS e ORDER_ID')
+if (!apiKey || !address || !externalId) {
+  throw new Error('Configure HODLE_API_KEY, HODLE_WALLET_ADDRESS e ORDER_ID')
 }
 
 const result = await createPixDeposit({
-  baseUrl: 'https://sandbox-api.hodle.com.br',
+  baseUrl: 'https://api.hodle.com.br',
   apiKey,
   address,
   externalId,
@@ -100,12 +106,12 @@ import { getPixDeposit } from './getPixDeposit.mjs'
 const apiKey = process.env.HODLE_API_KEY
 const externalId = process.env.ORDER_ID
 
-if (!apiKey?.startsWith('hodle_test_') || !externalId) {
-  throw new Error('Configure uma chave de sandbox e ORDER_ID')
+if (!apiKey || !externalId) {
+  throw new Error('Configure HODLE_API_KEY e ORDER_ID')
 }
 
 const result = await getPixDeposit({
-  baseUrl: 'https://sandbox-api.hodle.com.br',
+  baseUrl: 'https://api.hodle.com.br',
   apiKey,
   externalId,
 })
@@ -129,20 +135,19 @@ helper sem adaptá-lo para esse escopo.
 | `COMPLETED` | A entrega terminou; registre o comprovante disponível. |
 | `FAILED` | Investigue a falha de entrega; não presuma que o estorno aconteceu. |
 | `REFUNDED` | Reconcilie o estorno confirmado com o pedido. |
-| `EXPIRED` | A cobrança expirou. |
+| `EXPIRED` | A cobrança expirou sem pagamento. Se um Pix ainda chegar depois, ele é aceito e o ativo é entregue; continue tratando os avisos desse depósito. |
 
-Para avançar o depósito no sandbox, siga a simulação autenticada descrita no guia
-oficial. Não tente pagar o QR de teste. O exemplo acima não dispara a simulação
-automaticamente e não troca o host por produção.
+O estado só avança depois que alguém paga o QR Code. Sem pagamento, a cobrança
+expira e nenhum valor é movimentado.
 
 ## 4. Trate o resultado incerto sem criar uma segunda compra
 
 Uma conexão pode cair depois de a API aceitar o pedido. Nessa situação, consulte
-o `externalId` original antes de criar outro depósito. A documentação também prevê
-conflito `409` para identificador já existente. Trate-o como motivo para recuperar
-o pedido, não para escolher outro identificador e repetir a cobrança.
+o `externalId` original antes de criar outro depósito. Repetir a criação com o mesmo
+`externalId` devolve o depósito original, sem criar outra cobrança. Um `409` significa
+que o identificador já pertence a outra conta: use outro valor.
 
-Se a consulta retornar `404`, confirme chave, ambiente e eventual subconta. Um
+Se a consulta retornar `404`, confirme a chave e a eventual subconta. Um
 `404` isolado não prova que uma requisição ainda em processamento nunca será
 concluída. Seu sistema deve manter a operação em investigação e limitar tentativas.
 
@@ -153,7 +158,7 @@ O [contrato de depósito](https://docs.hodle.com.br/docs/deposit-asset) detalha 
 
 ## Do primeiro teste à integração do produto
 
-Antes de usar o cliente em uma operação real, persista pedidos e estados, proteja
+Antes de abrir o fluxo para seus clientes, persista pedidos e estados, proteja
 segredos e implemente o [recebimento de webhooks com deduplicação](/articles/validar-webhook-pix-idempotencia).
 Depois, feche a recuperação de eventos perdidos com
 [conciliação por API](/articles/conciliacao-pix-api).

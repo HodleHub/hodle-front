@@ -15,7 +15,7 @@ export const walletAutoCustodial: TopicPage = {
     'custódia das chaves pelo usuário',
   ],
   primaryKeyword: 'carteira auto-custodial para empresas',
-  updatedAt: '2026-10-04T00:00:00-03:00',
+  updatedAt: '2026-12-26T00:00:00-03:00',
   changeFrequency: 'monthly',
   priority: 0.8,
   kicker: 'WALLETS',
@@ -104,12 +104,11 @@ export const walletAutoCustodial: TopicPage = {
         'Polygon: USDT, USDC e BRLA.',
         'Base: USDC e BRLA.',
         'Solana: USDT, USDC e BRS. Para BRS, confirme o acesso às operações desse ativo pela API.',
-        'BNB Chain: USDT BEP20, com mínimo de 1 USDT. Depende de disponibilidade na conta; não está disponível no sandbox.',
-        'No sandbox, a criação EVM usa Base Sepolia. A criação de carteira Solana não está disponível nesse ambiente.',
+        'BNB Chain: USDT BEP20, com mínimo de 1 USDT. Depende de disponibilidade na conta.',
       ],
       links: [
         { label: 'Redes, ativos e habilitações de Wallet Transfer', href: 'https://docs.hodle.com.br/docs/wallet-transfer' },
-        { label: 'Redes de criação e comportamento no sandbox', href: 'https://docs.hodle.com.br/docs/wallet-keys' },
+        { label: 'Redes de criação de wallets', href: 'https://docs.hodle.com.br/docs/wallet-keys' },
       ],
       icons: [
         { src: '/usdt.svg', label: 'USDT' },
@@ -163,7 +162,7 @@ export const walletAutoCustodial: TopicPage = {
     {
       question: 'Quais redes e ativos a carteira suporta?',
       answer:
-        'Depende da operação. Wallet Transfer suporta Polygon com USDT/USDC/BRLA, Base com USDC/BRLA, Solana com USDT/USDC/BRS e BNB Chain com USDT BEP20. BRS e BNB exigem habilitações específicas; BNB não funciona no sandbox. Tron com USDT é documentada para Wallet Payout, não para Wallet Transfer. Lightning usa um fluxo separado.',
+        'Depende da operação. Wallet Transfer suporta Polygon com USDT/USDC/BRLA, Base com USDC/BRLA, Solana com USDT/USDC/BRS e BNB Chain com USDT BEP20. BRS e BNB exigem habilitações específicas. Tron com USDT é documentada para Wallet Payout, não para Wallet Transfer. Lightning usa um fluxo separado.',
     },
     {
       question: 'Como integro a carteira no meu produto?',
